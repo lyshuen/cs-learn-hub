@@ -77,6 +77,26 @@ test('a question link discards the referring query, selection and fragment', asy
   await expect(page).toHaveTitle(origin + guidePath(p.slug))
 })
 
+test('a question link can be copied by hand when clipboard access is denied', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: () => Promise.reject(new DOMException('Clipboard access denied', 'NotAllowedError')),
+      },
+    })
+  })
+  const p = puzzles[0]
+  await page.goto(`${guidePath(p.slug)}?source=private#draft`)
+  const answer = page.locator('#choices button').first()
+  await answer.click()
+  await expect(answer).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Copy question link' }).click()
+
+  const fallback = page.locator('#copied')
+  await expect(fallback).toBeVisible()
+  await expect(fallback).toHaveText(origin + guidePath(p.slug))
+})
+
 test('the directory and worked examples can be read without JavaScript', async ({
   browser,
   baseURL,
