@@ -4,7 +4,7 @@ Learn computer science by making predictions, running experiments and fixing mis
 
 All nine courses are included in this repository. [Run them locally](#start-locally) or try a lesson below.
 
-[Open CS Learn Hub](https://cslearnhub.vercel.app/) · [Try a practice question](https://cslearnhub.vercel.app/practice/) · [Find a first contribution](https://github.com/lyshuen/cs-learn-hub/contribute) · [Build your own site](docs/DISCOVERY.md)
+[Open CS Learn Hub](https://cslearnhub.vercel.app/) · [Try a practice question](https://cslearnhub.vercel.app/practice/) · [Find a first contribution](https://github.com/lyshuen/cslearnhub/contribute) · [Build your own site](docs/DISCOVERY.md)
 
 **Does Python print 8?** Predict the last number in `for i in range(2, 8, 2): print(i)`. [Check your prediction](https://cslearnhub.vercel.app/practice/python-range/) and try changing the direction of the loop.
 
@@ -97,7 +97,7 @@ For the complete check, set up a C17 compiler, Python 3 and the [Flask fixture](
 
 ## Contribute
 
-Browse [open starter tasks](https://github.com/lyshuen/cs-learn-hub/contribute) and read the [contributing guide](CONTRIBUTING.md). You can improve a single hint, test a lesson with a keyboard or build a new course. If a question confused you, tell us [which answer you expected and why](https://github.com/lyshuen/cs-learn-hub/issues/new). Use a public lesson link and invented examples. Keep learner backups private.
+Browse [open starter tasks](https://github.com/lyshuen/cslearnhub/contribute) and read the [contributing guide](CONTRIBUTING.md). You can improve a single hint, test a lesson with a keyboard or build a new course. If a question confused you, tell us [which answer you expected and why](https://github.com/lyshuen/cslearnhub/issues/new). Use a public lesson link and invented examples. Keep learner backups private.
 
 Run `npm run course:new -- circuits "Circuit Lab"` to create a working draft in `src/courses/circuits/`. The [course folder guide](docs/COURSES.md) covers customization and publishing. The starter uses [Lamp Lab](examples/courses/signals-demo). Add `--plugin` for [Boundary Lab](examples/courses/boundaries) with a custom editor, instant checks, Python grading and an independent workshop. Both start as drafts. Run `npm run courses:proof` to try the registration and withdrawal workflow in a disposable copy.
 

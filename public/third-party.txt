@@ -22,9 +22,9 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 Teaching materials and lesson artwork © 2026 CS Learn Hub contributors.
 Adapted from the nine CS50 courses credited in docs/SOURCES.md by the CS50 team at Harvard University.
 We added interactive exercises, new scenarios, illustrations, worked examples and feedback.
-https://github.com/lyshuen/cs-learn-hub/blob/main/docs/SOURCES.md
+https://github.com/lyshuen/cslearnhub/blob/main/docs/SOURCES.md
 CC BY-NC-SA 4.0 — https://creativecommons.org/licenses/by-nc-sa/4.0/
-https://github.com/lyshuen/cs-learn-hub/blob/main/CONTENT-LICENSE.md
+https://github.com/lyshuen/cslearnhub/blob/main/CONTENT-LICENSE.md
 
 CS Learn Hub — third-party notices
 

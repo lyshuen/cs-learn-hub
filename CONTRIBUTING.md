@@ -1,6 +1,6 @@
 # Contribute to CS Learn Hub
 
-Pick an [open starter task](https://github.com/lyshuen/cs-learn-hub/contribute) or try a [practice question](https://cslearnhub.vercel.app/practice/) in your browser. A useful first contribution is a clearer hint, a smaller example that exposes a misconception, or a keyboard fix. For a new course, start with the [course guide](docs/COURSES.md).
+Pick an [open starter task](https://github.com/lyshuen/cslearnhub/contribute) or try a [practice question](https://cslearnhub.vercel.app/practice/) in your browser. A useful first contribution is a clearer hint, a smaller example that exposes a misconception, or a keyboard fix. For a new course, start with the [course guide](docs/COURSES.md).
 
 Read the issue discussion before starting so you can see if someone is already working on it. If you want feedback on a teaching idea, share the question, the tempting wrong answer and what a learner could try next. A short comment on the issue is enough to start.
 
