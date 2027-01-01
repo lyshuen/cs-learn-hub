@@ -89,6 +89,9 @@ export function Home({ session }: { session: Session }) {
   const topics = lessons.map((l) => ({ lesson: l, data: evidence(book, l, now) }))
   const completed = topics.filter((t) => t.data.complete).length
   const unfinished = topics.find((item) => !item.data.complete)
+  const previousPath = topics.filter((_, i) => !knownConcepts[i].added)
+  const added = topics.filter((t, i) => knownConcepts[i].added && !t.data.complete)
+  const extended = added.length > 0 && previousPath.every((t) => t.data.complete)
   const target = partial?.conceptId ?? (completed ? undefined : first)
   const current = topics.find((item) => item.lesson.id === target) ?? unfinished
   const lesson = current?.lesson ?? lessons.at(-1) ?? lessons[0]
@@ -179,6 +182,20 @@ export function Home({ session }: { session: Session }) {
           </div>
         </div>
       </section>
+      {extended && (
+        <div className="suggestion">
+          <div>
+            <h2>Original path complete</h2>
+            <p>
+              Your {previousPath.length} completed lessons are saved. You have {added.length} new{' '}
+              {added.length === 1 ? 'lesson' : 'lessons'} to explore.
+            </p>
+          </div>
+          <a className="secondary" href={`#/learn/${added[0].lesson.id}`}>
+            Explore new lessons
+          </a>
+        </div>
+      )}
       {savedTool && (
         <div className="suggestion">
           <h2>{savedTool.label}</h2>

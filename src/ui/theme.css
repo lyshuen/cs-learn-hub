@@ -172,6 +172,11 @@ h3 {
   font-weight: 710;
   text-overflow: ellipsis;
 }
+@media (min-width: 1100px) {
+  .course-switch select:has(option[value="cs50cyber"]:checked) {
+    max-width: 15rem;
+  }
+}
 .course-switch option {
   color: var(--ink);
   background: white;
@@ -693,6 +698,10 @@ main.shell {
   }
   .header-inner {
     min-height: 60px;
+  }
+  .trail > a {
+    flex-shrink: 0;
+    max-width: 38%;
   }
   .trail {
     gap: 6px;

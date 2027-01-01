@@ -1,0 +1,90 @@
+.sql-extension {
+  gap: 1rem;
+  min-width: 0;
+  line-height: 1.55;
+}
+.sql-extension > * {
+  min-width: 0;
+  margin: 0;
+}
+.sql-extension .sql-tables {
+  margin-top: 0;
+}
+.sql-extension :is(pre, textarea) {
+  font: 0.9rem / 1.55 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sql-extension pre {
+  color: #e2fbfa;
+  background: #092c3a;
+  border-radius: 0.65rem;
+  padding: 0.8rem;
+  margin: 0.65rem 0 0;
+}
+.sql-extension summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.55rem 0;
+  color: #abefe0;
+}
+.sql-extension label {
+  display: block;
+  padding: 0.45rem 0;
+}
+.sql-extension input,
+.sql-extension textarea,
+.sql-extension select {
+  width: 100%;
+  max-width: 100%;
+  background: white;
+  color: #11283d;
+  padding: 0.55rem;
+  border-radius: 8px;
+  display: block;
+}
+.sql-extension .secondary,
+.sql-extension .secondary:hover {
+  color: #092c3a;
+  background: #f5fbff;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border: 2px solid transparent;
+}
+.sql-extension .secondary[aria-pressed="true"] {
+  background: #abefe0;
+  border-color: #ffce69;
+}
+.sql-extension button:disabled {
+  opacity: 0.62;
+}
+.in-link {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.8rem 0;
+  line-height: 1.6;
+}
+.in-link strong {
+  font: 600 0.88rem / 1.5 var(--mono);
+  background: #d8f8f2;
+  color: #11394a;
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  overflow-wrap: anywhere;
+}
+.in-link span {
+  font-size: 0.92rem;
+}
+.in-timeline ol {
+  padding-inline-start: 1.75rem;
+}
+.in-timeline li {
+  border-left: 2px solid #74cfc4;
+  padding: 0.35rem 0.7rem;
+  color: white;
+}
+.in-timeline li:last-child {
+  background: #214f61;
+}

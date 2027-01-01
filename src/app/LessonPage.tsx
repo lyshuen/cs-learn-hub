@@ -1,15 +1,16 @@
+import { type MouseEvent, useEffect, useLayoutEffect, useRef } from 'react'
 import { Glyph } from '../art/Glyph'
-import { useEffect, useLayoutEffect, useRef, type MouseEvent } from 'react'
 import { Icon } from '../art/Icon'
-import { useCourse } from './Course'
-import { Achievement, ReviewLink, followsHere } from './LessonEvidence'
-import type { Session } from './useBook'
-import { Path } from './Path'
 import { courses } from '../curriculum/courses'
 import type { Lesson } from '../engine/types'
 import type { Action, Book } from '../progress/book'
 import { Puzzle, Scene } from '../ui/Puzzle'
 import { SignalLab } from '../ui/Switches'
+import { useCourse } from './Course'
+import { Achievement, followsHere, ReviewLink } from './LessonEvidence'
+import { Path } from './Path'
+import { Practice } from './Practice'
+import type { Session } from './useBook'
 
 const roleNames = { explore: 'Try it', guide: 'Practise', challenge: 'On your own', review: 'Review' }
 
@@ -18,8 +19,10 @@ export function LessonPage({
   book,
   dispatch,
   session,
+  opening,
   mode = 'learn',
 }: {
+  opening?: boolean
   mode?: 'learn' | 'preview' | 'review' | 'copy'
   session?: Session
   lesson: Lesson
@@ -79,17 +82,7 @@ export function LessonPage({
     dispatch(action)
   }
   const next = after(lesson.id)
-  const workshop =
-    course === 'cs50p' &&
-    panels?.courses[course].tools?.some((tool) => tool.href === '#/cs50p/workshop') &&
-    session &&
-    solved &&
-    task.activity.kind === 'pyLab' &&
-    book.attempts.some(
-      (a) => a.ok && a.conceptId === lesson.id && a.taskId === task.id && a.version === task.version,
-    )
-      ? `#/cs50p/workshop/${lesson.id}/${task.id}`
-      : undefined
+  const workshop = session && solved ? panels?.solutionLink(course, lesson.id, task, book) : undefined
   const puzzle = {
     workshop,
     checked: run.tries > 0,
@@ -102,11 +95,13 @@ export function LessonPage({
   }
   if (run.complete) {
     // Before the catalogue arrives, only the six opening experiments are available.
-    const action = panels
-      ? panels.summaryAction(course, lesson.id, !next, workshop)
-      : lesson.id === 'codes'
-        ? { href: '#/letters', label: 'Inside a letter', choice: 'letters' }
-        : { href: '#/lab', label: 'Make a postcard', choice: 'postcard' }
+    const { action, finalTool } = panels?.summaryLinks(course, lesson.id, !next, workshop) ?? {
+      action:
+        lesson.id === 'codes'
+          ? { href: '#/letters', label: 'Inside a letter', choice: 'letters' }
+          : { href: '#/lab', label: 'Make a postcard', choice: 'postcard' },
+      finalTool: undefined,
+    }
     return (
       <>
         <section className="summary">
@@ -121,6 +116,16 @@ export function LessonPage({
             <p>{lesson.deeper}</p>
             {area?.url && <a href={area.url}>Explore this idea in {name}</a>}
           </details>
+          {lesson.independent && (
+            <details>
+              <summary>Try on your own · {lesson.independent.title}</summary>
+              <p>{lesson.independent.prompt}</p>
+              <p>
+                Keep a private example, an unexpected input and an explanation of what changed. This
+                optional build is self-reviewed.
+              </p>
+            </details>
+          )}
           <h2>{lesson.bridge}</h2>
           <div className="actions">
             {next && (
@@ -136,6 +141,11 @@ export function LessonPage({
                 origin={kind}
                 style={!next && !action ? 'primary' : 'secondary'}
               />
+            )}
+            {finalTool && finalTool.href !== action?.href && (
+              <a className="secondary" {...follow(finalTool.href, finalTool.choice)}>
+                {finalTool.label}
+              </a>
             )}
             {action && (
               <a className={next ? 'secondary' : 'primary'} {...follow(action.href, action.choice)}>
@@ -170,7 +180,7 @@ export function LessonPage({
   }
   return (
     <>
-      {mode !== 'copy' && (
+      {!opening && mode !== 'copy' && (
         <div className="trail">
           <a href={reviewing ? `${prefix}/review` : `${prefix}/explore/${area?.id}`}>
             {reviewing ? 'Review' : area?.title}
@@ -185,11 +195,12 @@ export function LessonPage({
       )}
       <section
         aria-labelledby="task"
-        className={`experience lesson-view${['bits', 'codes', 'pixels'].includes(lesson.id) ? ' illustrated' : ''}`}
+        className={`experience lesson-view${opening ? ' hub-first' : ''}${['bits', 'codes', 'pixels'].includes(lesson.id) ? ' illustrated' : ''}`}
       >
         <div className="controls question">
           {' '}
           <div className="stage">
+            {opening && <span>CS50x · Binary numbers · {lesson.minutes} min</span>}
             <span className="meter" aria-hidden>
               {(reviewing ? [task] : lesson.steps).map((s, i) => (
                 <i key={s.id} data-active={index >= i} />
@@ -204,6 +215,12 @@ export function LessonPage({
             {task.title}
           </h1>
           <p className="prompt">{task.prompt}</p>
+          {lesson.practice && task.role === 'guide' && index === 1 && (
+            <p className="practice-cue">{lesson.practice.cue}</p>
+          )}
+          {lesson.practice && task.role === 'challenge' && !solved && (
+            <Practice key={lesson.id} item={lesson.practice} />
+          )}
         </div>
         <Scene {...puzzle} />
         <Form
@@ -302,6 +319,25 @@ export function LessonPage({
           </div>
         </Form>
       </section>
+      {opening && (
+        <section className="hub-shortcuts">
+          <h2>Explore CS Learn Hub</h2>
+          <div>
+            <a href="#/courses">
+              <Glyph name="BookOpen" />
+              Browse courses<small>Find a course by topic or level</small>
+            </a>
+            <a href="#/roadmaps">
+              <Glyph name="Compass" />
+              Choose a roadmap<small>Follow a goal from start to finish</small>
+            </a>
+            <a href="#/dashboard">
+              <Glyph name="History" />
+              My dashboard<small>Resume lessons and review work</small>
+            </a>
+          </div>
+        </section>
+      )}
       {mode === 'learn' && concept && (
         <details className="lesson-notes">
           <summary>About this lesson</summary>

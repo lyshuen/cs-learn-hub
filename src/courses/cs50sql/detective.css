@@ -1,0 +1,297 @@
+.sql-file {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  background: #11394a;
+  padding: clamp(22px, 3vw, 44px);
+  overflow-wrap: anywhere;
+}
+.sql-folder {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  color: #ffd284;
+  margin-bottom: 12px;
+}
+.sql-file h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.4rem, 2.1vw, 1.85rem);
+}
+.sql-file p {
+  color: #e0f3f1;
+  max-width: 52ch;
+  line-height: 1.58;
+}
+.sql-bound {
+  padding-top: 0.65rem;
+}
+.sql-file .sql-tables {
+  margin-top: 1.5rem;
+}
+.sql-files,
+.sql-files button,
+.sql-files strong,
+.sql-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.sql-files {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  gap: 4px;
+}
+.sql-files button,
+.sql-files strong {
+  font: 600 0.92rem var(--mono);
+  background: #1e5060;
+  color: white;
+  border-radius: 9px 9px 0 0;
+  padding: 0.6rem 0.85rem;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.sql-files button[aria-pressed="true"],
+.sql-files strong {
+  color: #11394a;
+  background: #abefe0;
+}
+.sql-tools button {
+  min-height: 44px;
+}
+.sql-files button:hover {
+  text-decoration: underline;
+}
+.sql-file :focus-visible,
+.sql-board :focus-visible {
+  outline: 3px solid #ffd284;
+  outline-offset: 2px;
+  z-index: 1;
+}
+.sql-scroll {
+  color: #192b3d;
+  background: white;
+  border: 1px solid #c5d8dc;
+  border-radius: 9px;
+  overflow: auto;
+  max-height: 18rem;
+  max-width: 100%;
+  min-width: 0;
+}
+.sql-tables .sql-scroll {
+  border-top-left-radius: 0;
+  border: 0;
+}
+.sql-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font: 0.88rem / 1.5 var(--mono);
+}
+.sql-scroll td,
+.sql-scroll th {
+  padding: 0.5rem 0.7rem;
+  white-space: pre;
+}
+.sql-scroll th {
+  color: #14544f;
+  background: #e2f4f0;
+  font-weight: 700;
+  position: sticky;
+  top: 0;
+}
+.sql-scroll tr:nth-child(even) {
+  background: #f1f6f9;
+}
+.sql-scroll tr:hover {
+  background: #fff1c9;
+}
+.sql-scroll p {
+  color: var(--text);
+  padding: 0.6rem;
+}
+.sql-scroll em {
+  color: #874531;
+}
+.sql-tables details,
+.sql-limits,
+.sql-notebook details {
+  font-size: 0.92rem;
+}
+.sql-demo summary,
+.sql-tables summary,
+.sql-limits summary,
+.sql-notebook summary {
+  font-weight: 680;
+  padding-block: 0.75rem;
+}
+.sql-file summary {
+  color: #abefe0;
+}
+.sql-demo pre,
+.sql-tables pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font: 0.88rem / 1.5 var(--mono);
+}
+.sql-console {
+  min-width: 0;
+  margin-top: 1.1rem;
+}
+.sql-console .plugin-editor {
+  margin: 0 0 0.6rem;
+}
+.sql-console textarea {
+  background: #f8fbfd;
+  font: 1rem / 1.6 var(--mono);
+  padding: 0.85rem;
+  border-radius: 10px;
+  tab-size: 2;
+  min-height: 6.8rem;
+}
+.sql-tools {
+  gap: 0.5rem 1rem;
+}
+.sql-tools .secondary {
+  padding: 0.5rem 1rem;
+}
+.sql-status {
+  color: var(--sea);
+  font-weight: 650;
+}
+.sql-status p,
+.sql-console .sql-scroll {
+  margin-top: 0.65rem;
+  overflow-wrap: anywhere;
+}
+.sql-problem {
+  color: #8d3627;
+}
+.sql-limits {
+  color: var(--slate);
+  margin-bottom: 0.35rem;
+}
+.sql-limits p,
+.sql-notebook p {
+  margin-bottom: 0.65rem;
+}
+.sql-notebook {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sql-notebook label {
+  display: grid;
+  gap: 0.45rem;
+  font-weight: 680;
+  margin-bottom: 0.65rem;
+}
+.sql-notebook select {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  border: 1px solid var(--slate);
+  padding: 0.7rem;
+  border-radius: 10px;
+  background: white;
+}
+.sql-notebook .sql-board {
+  padding: 0.3rem 1rem;
+  background: #11394a;
+  color: white;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+.sql-board summary {
+  font-size: 1rem;
+}
+.sql-board svg {
+  vertical-align: middle;
+  margin-inline: 0.3rem;
+}
+.sql-board a {
+  color: #abefe0;
+  font-weight: 680;
+}
+.sql-board ol {
+  padding-left: 1.5rem;
+}
+.sql-board li {
+  margin-block: 0.95rem;
+}
+@media (max-width: 800px) {
+  .sql-file {
+    padding: 1.25rem;
+  }
+  .sql-file .sql-tables {
+    margin-top: 0.8rem;
+  }
+  .sql-file .sql-scroll {
+    max-height: 12rem;
+  }
+  .sql-scroll td,
+  .sql-scroll th {
+    padding: 0.38rem 0.55rem;
+  }
+  .sql-file p,
+  .sql-file h2 {
+    font-size: 1rem;
+  }
+  .sql-folder {
+    margin-bottom: 0.45rem;
+  }
+  .sql-files button {
+    padding-inline: 0.65rem;
+  }
+}
+.sql-conclusion {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  overflow-wrap: anywhere;
+}
+.sql-conclusion legend {
+  font-weight: 720;
+  line-height: 1.4;
+  padding: 0;
+  margin-bottom: 0.45rem;
+}
+.sql-conclusion label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  border-radius: 8px;
+  padding: 0.5rem;
+  color: var(--text);
+}
+.sql-conclusion label:has(:checked) {
+  color: var(--iris);
+  background: var(--lilac);
+  font-weight: 650;
+}
+.sql-conclusion input {
+  accent-color: var(--iris);
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  margin: 0;
+}
+
+/* Keep multiword evidence visible on narrow screens. Unbroken identifiers
+   still scroll inside the focusable table, never on the whole page. */
+.sql-scroll td {
+  white-space: pre-wrap;
+  overflow-wrap: normal;
+}
+.lesson-view .sql-console textarea {
+  field-sizing: content;
+  max-height: 21rem;
+}

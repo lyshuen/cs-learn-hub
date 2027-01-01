@@ -1,0 +1,101 @@
+.scene.plugin-evidence .pp-scene {
+  display: grid;
+  gap: 1rem;
+  align-content: center;
+  background: linear-gradient(145deg, #183752, #132138);
+  padding: clamp(1rem, 3vw, 2.2rem);
+  color: #f5f9ff;
+  line-height: 1.55;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pp-scene > * {
+  margin: 0;
+  color: inherit;
+  min-width: 0;
+}
+.pp-scene small,
+.pp-scene a,
+.pp-scene dd {
+  color: #96edda;
+  font-weight: 650;
+}
+.pp-scene dl,
+.pp-scene small,
+.pp-output,
+.pp-scene pre {
+  font-family: var(--mono);
+  font-size: 0.92rem;
+}
+.pp-scene dl div {
+  padding: 0.75rem 0;
+  border-top: 1px solid #466481;
+}
+.pp-scene dd {
+  margin: 0.25rem 0 0;
+}
+.pp-scene pre,
+.pp-output {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.pp-editor {
+  min-width: 0;
+  margin-bottom: 1.25rem;
+}
+.pp-editor textarea {
+  line-height: 1.55;
+  tab-size: 4;
+}
+.pp-run {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pp-output {
+  background: #102339;
+  color: #edf8ff;
+  padding: 1rem;
+  border-radius: 0.6rem;
+  overflow: auto;
+  max-height: 18rem;
+}
+
+.pp-original {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+}
+.pp-reasons {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  margin-top: 1rem;
+}
+.pp-reasons legend {
+  font-weight: 700;
+}
+.pp-reasons label {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.6rem 0;
+  cursor: pointer;
+}
+.pp-reasons input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.pp-scene summary {
+  cursor: pointer;
+  padding: 0.7rem 0;
+  font-weight: 650;
+  color: #96edda;
+}
+.pp-scene summary:focus-visible,
+.pp-scene a:focus-visible {
+  outline-color: #ffdc82;
+}

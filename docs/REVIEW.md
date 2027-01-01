@@ -1,8 +1,30 @@
 # Course review
 
-## CS50P · 22 December 2026
+## Beginner learning quality · 1 January 2027
 
-The [Python path](../COVERAGE.md#cs50p) has two lessons for each week in the [official sequence](https://cs50.harvard.edu/python/) and a project lesson. No CS50x knowledge is assumed. Each lesson ends with a transfer problem and offers four review variations. The [testing guide](TESTING.md#cs50p-the-workshop-and-course-switching) describes how the programs and saved answers are checked.
+See the [nine-course audit](LEARNING-QUALITY.md) and [lesson-level evidence](curriculum/learning-quality.csv) for teaching depth, progression, repeated exercises, hints and the proposed playtest.
+
+## Data Science Studio · 31 December 2026
+
+Use [the local course](http://127.0.0.1:5173/#/cs50r) to compare the original and altered expressions, justify a repair and transfer it to another setting. In [Studio](http://127.0.0.1:5173/#/cs50r/tools/studio) select lesson 15, inspect the new manifest and compare a wrong result with an equivalent computation. Stop a running script and retry. For lesson 57 compare counts with measured heights and inspect the saved PNG. Rehearse the three package sources with testthat, export the ZIP, then check it in a clean native environment following CHECK.md. The [implementation guide](curriculum/cs50r-implementation.md) explains limits on browser checks, third-party downloads and draft size.
+
+## Cyber Defense Lab · 31 December 2026
+
+The [84-lesson path](curriculum/cs50cyber-implementation.md) separates a decision from its supporting evidence. In [lesson 48](http://127.0.0.1:5173/#/learn/cs50cyber-reopen), check that a limited opening is justified when isolation and checkout pass but refunds are unavailable. If no accessible refund alternative exists, waiting for full service is also defensible. Try pairing a good response with the wrong evidence and verify the feedback directs attention to the reason.
+
+The instruments are small policy models. Risk costs are invented and the advisory queue omits many factors that would affect a real service. Use synthetic examples only. Human review is essential for content accuracy, alternatives, real-world eligibility and presentation quality.
+
+## CS50x expansion · 30 December 2026
+
+The local [110-lesson path](curriculum/cs50x-implementation.md) retains the earlier models and adds 67 lessons with one experiment, one guided task, a new challenge and four reviews apiece. The earlier review below describes the original activities. Each section now also offers an optional independent build.
+
+Try the [memory pilot](../src/curriculum/field/buffer.ts) with a fresh guest profile. Predict the effect of an edit, compare shared and independent storage and try an undersized allocation. On the third task, ask why changing one letter requires room for an extra byte. Return later with a different pair of labels. Record help, reasoning and delayed recall separately from task completion.
+
+Python exercises use local CPython, SQL checks use fresh SQLite databases, and the web exercises use the shared restricted browser preview and QuickJS. C is a controlled model with compiler checks on author examples. Flask request sequences are modelled. Completing the project exercises demonstrates practice with planning and testing. Only an independent demonstration can establish whether someone else can use a learner’s creation.
+
+## CS50P · 30 December 2026
+
+The [Python path](../COVERAGE.md#cs50p) has 74 lessons across ten weeks of the [official sequence](https://cs50.harvard.edu/python/) followed by six project lessons. The [implementation map](curriculum/cs50p-implementation.md) lists the independent tasks. Try the garden survey with reordered plots, write return-desk tests against five different implementations and check a trail counter using a one-pass source. No CS50x knowledge is assumed. Each lesson ends with a transfer problem and offers four review variations. The [testing guide](TESTING.md#cs50p-the-workshop-and-course-switching) describes how the programs and saved answers are checked.
 
 | Stage | Check to reproduce | Scope and limits |
 | --- | --- | --- |
@@ -96,9 +118,41 @@ In [Inside a letter](../src/app/Letters.tsx) split the accent in Café. The last
 
 A symbol here is a grapheme cluster, an approximation of what someone perceives as a character. A browser without segmentation shows individual code points and omits the symbol challenge. The sign is a proposal. It never writes part of a name or promises the device can display every glyph. The field accepts at most 24 code points for inspection. The experiment keeps no names in the guest record.
 
+## SQL Detective
+
+[The path](../src/courses/cs50sql/content.ts) follows a fictional copy of the Tide Atlas. The [62-lesson sequence](curriculum/cs50sql-implementation.md) keeps two original clues per section and adds 46 investigations. The first investigation teaches projection, filtering, NULL, sorting and aggregates. Later cases cover joins and sets, constraints and junction tables, corrections and triggers, views and CTEs, indexes and transactions, and a model of replication, sharding and prepared queries. The final investigation combines three tables, distinguishes a request from a signed move and asks what the evidence supports. The [notebook](../src/courses/cs50sql/Editor.tsx) keeps case notes and a separate practice script. Six lessons after the verdict prepare an independent project in the [case database](../src/courses/cs50sql/Casebook.tsx).
+
+- **Reproduction.** Count passenger groups that have the same size and check the effect of another inspection. Trace both directions of a nullable key. Try a malformed CSV record. Restore a hidden mooring and confirm the public totals update without losing private details. For the last seat, inspect how many rows each conditional update matches before rollback.
+- **Project.** Start a fresh design or open the radio example. Rebuild the original and changed reports. Confirm that a missing link, a valid negative example and an unchanged report each stop the check. Inspect the exported files. Reopen them and compare the reports with the written prediction. Only a reader can judge originality, audience, diagram accuracy and limitations.
+
+- **Evidence.** Correct SQL and a defensible interpretation are both required to close each case. The visible records determine the story. A second fixture tests the SQL separately. A matching result on two files cannot establish general equivalence. Technique-specific checks use a limited vocabulary and behavioural probes. Query checks compare values, duplicates and column position. Ordering matters where specified.
+- **Limits.** SQLite runs on one connection per file, in a fresh worker. The checker exercises a subset of database features. Servers, actual replication, concurrent clients, network delays, permissions and long-term durability are outside the lab. A sample query plan illustrates the selected strategy for this SQLite build. It cannot establish a speedup in production.
+- **Practice.** Run SQL performs no grading. Change a trigger and inspect the sample edits, or write a separate SELECT in the same script. The notebook keeps one active script and a separate notes field. Downloading a case script includes the fixture and SQL, including comments, but excludes the notes field. The project is self-directed. Its design and reasoning need human review.
+
+## Web Studio
+
+[CS50W](../COVERAGE.md#cs50w) has [88 lessons](curriculum/cs50w-implementation.md). The 20 original client lessons still drive the portfolio. The other 68 add three steps and four reviews each. Nine weekly builds lead to six independent milestones. The local lab uses Git and Django. Browser simulations cover request handling, merge decisions, deployment and traffic. Project notes are self-reported. The [portfolio](../src/courses/cs50w/Portfolio.tsx) makes working copies of a learner’s accepted challenges and offers two independent starters. Completing practice does not certify an app or count as an official course submission.
+
+| Brief | What a learner can test | Scope |
+| --- | --- | --- |
+| Harbour Café | Semantic tags, a nested section heading, button sizing and breakpoints | A restricted HTML fragment and local CSS. The browser checks the elements and measures styles at several widths. |
+| The broken shopfront | Working files, the index, commits, branch switches and merges | A local model of three files, short command sequences and a commit graph. No repository access. |
+| Ferry fare calculator | Conditional pricing and the earliest eligible departure | Real Python functions with multiple inputs, including unsorted timetables and empty results. |
+| Harbour noticeboard | First-match paths, typed captures, template conditions, loops and filters | A small Django-style URL and plain-text template model. It supports one level of blocks. |
+| Lost and found | Model relationships, joins and schema changes that preserve old rows | SQLite runs SQL on disposable data. The learner translates model operations by hand. |
+| West pier market | Prices and repeated add and remove events | QuickJS runs JavaScript. A small DOM model replays up to 32 clicks using ID lookups, values, text and boolean control states. |
+| Live departures | Flex and grid layout, breakpoints and state changes | Browser layout and the same click model. The course leaves framework-specific components for further study. |
+| Rescue launch day | Python assertions against correct and faulty functions, job failures and branch conditions | The dependency graph is a simulation. It cannot start a real release. |
+| Festival weekend | Cache hits, a worker budget, spare capacity and ownership checks | Steady traffic with fixed hit rates. The authorization exercises use fictional identities. |
+| Launch a harbour app | Request validation, parameter binding, stable SQL ordering and the message a visitor sees | A simulated HTTP exchange connects real Python, SQLite and JavaScript. The walkthrough can pause, replay and skip stages when a route or field fails. |
+
+The [front-end playground](../src/courses/cs50w/files.ts) starts with a greeting. In **My own app**, change the audience and goal in `brief.txt`, adapt the six connected files and try missing, invalid and empty-result requests. The starter is an activity finder. ZIP files include the project source and instructions. A local Python server is included with each full-stack export. Outside the Hub, code runs with the permissions of the local browser or interpreter. Review it before running.
+
+The sandboxed page permits a limited set of tags and styles. The preview represents buttons through an event model and displays results as text. External loads, real deployments, unrestricted browser scripting, accounts and a live Django service are outside this studio. Learner drafts stay with the shared guest book. A backup can restore code, so a restored program needs an explicit run or check.
+
 ## Scope, permissions and privacy
 
-These are original exercises for the outcomes in the brief. The Hub is not a complete equivalent of all coursework or a credential. It leaves out many lecture details, including a complete Scratch environment, arbitrary source compilation, the full C library, full database authoring, neural network training and hosting a web service. Official links are provided for deeper study. The [rights record](SOURCES.md) separates the course, original activities, application code and installed dependencies. No graded assignment solutions or course assets are required.
+These are original exercises for the outcomes in the brief. The Hub is not a complete equivalent of all coursework or a credential. It leaves out many lecture details, including a complete Scratch environment, arbitrary source compilation, the full C library, database server administration, neural network training and hosting a web service. Official links are provided for deeper study. The [rights record](SOURCES.md) separates the course, original activities, application code and installed dependencies. No graded assignment solutions or course assets are required.
 
 Check [About](../src/app/About.tsx), [local data controls](../src/app/Data.tsx) and the [test notes](TESTING.md) after any change to saving or downloads. There is one guest record per browser profile and origin. Names and accounts are unnecessary. Drafts, attempt text, projects and notes can contain personal text. Full and editable backups are readable by anyone with the file. Playable exports exclude private notes but still contain what the maker chose to display. Clearing the browser copy cannot remove downloaded files or another device's copy. Use invented data in lessons and tests.
 

@@ -1,14 +1,14 @@
-import { lessonAction } from './lessonAction'
 import { ArrowRight, Search, Shuffle } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Icon } from '../art/Icon'
 import { areas as allAreas, type Concept } from '../curriculum/catalogue'
 import { courses } from '../curriculum/fullCourses'
-import { toolHref } from './courseRoute'
 import { findLessons, questionFor } from '../curriculum/questions'
 import type { Book } from '../progress/book'
 import { lessonState } from '../progress/navigation'
 import { useCourse } from './Course'
+import { toolHref } from './courseRoute'
+import { lessonAction } from './lessonAction'
 import { LessonLink } from './Path'
 import '../ui/explore.css'
 
@@ -35,7 +35,7 @@ export function Explore({
 }) {
   const { knownConcepts, byId, course } = useCourse()
   const areas = allAreas.filter((area) => area.course === course)
-  const { prefix, name, layout, tools, labels, first } = courses[course]
+  const { name, layout, tools, labels, first } = courses[course]
   const values =
     browse && browse.source === area
       ? browse
@@ -65,7 +65,7 @@ export function Explore({
     <div className={`page discover${layout === 'compact' ? '' : ' grouped-path'}`}>
       <div className="explore-intro">
         <div>
-          <h1>{prefix === '#' ? 'Explore' : `Explore ${name}`}</h1>
+          <h1>Explore {name}</h1>
           <p className="lead">{labels?.explore ?? 'Start with any question. You can always go back.'}</p>
         </div>
         {!!tools?.length && (

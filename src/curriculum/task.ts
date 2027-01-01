@@ -15,6 +15,10 @@ export interface Exercise<A extends Activity> {
 }
 
 export function task<A extends Activity>(e: Exercise<A>): Task {
+  // Some labs already start the explanation with the complete displayed answer.
+  const rest = e.explain.slice(e.worked.length)
+  const includesAnswer = e.explain.startsWith(e.worked) && (!rest || /^(?: — |\.($| ))/.test(rest))
+  const solution = includesAnswer ? e.explain : `${e.worked} ${e.explain}`
   return {
     id: e.id,
     version: e.version ?? 1,
@@ -23,7 +27,7 @@ export function task<A extends Activity>(e: Exercise<A>): Task {
     prompt: e.prompt,
     action: e.action,
     activity: e.activity,
-    hints: [e.hint, e.guide, `${e.worked} ${e.explain}`],
+    hints: [e.hint, e.guide, solution],
     explanation: e.explain,
     insight: e.insight,
   }

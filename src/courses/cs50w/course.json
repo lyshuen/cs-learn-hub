@@ -1,0 +1,46 @@
+{
+  "id": "cs50w",
+  "name": "CS50W",
+  "edition": "CS50W",
+  "source": "https://cs50.harvard.edu/web/",
+  "first": "cs50w-menu",
+  "status": "published",
+  "intro": "Open a web studio on the harbour. Fix the café menu, build a ferry dashboard and launch an app of your own. Maya has your first brief.",
+  "title": "Web Studio",
+  "theme": "#5140a6",
+  "layout": "outline",
+  "artwork": "assets/studio.svg",
+  "tools": [
+    { "id": "portfolio", "label": "Studio portfolio" },
+    { "id": "workshop", "label": "Project workshop" },
+    { "id": "source", "label": "Official course", "href": "https://cs50.harvard.edu/web/" }
+  ],
+  "lessonTools": {
+    "*": "portfolio",
+    "cs50w-tokens": "workshop",
+    "cs50w-review": "workshop",
+    "cs50w-wrapper": "workshop",
+    "cs50w-replay": "workshop",
+    "cs50w-owner": "workshop",
+    "cs50w-latest": "workshop",
+    "cs50w-derive": "workshop",
+    "cs50w-container": "workshop",
+    "cs50w-defence": "workshop",
+    "cs50w-purpose": "workshop",
+    "cs50w-contract": "workshop",
+    "cs50w-persist": "workshop",
+    "cs50w-recover": "workshop",
+    "cs50w-adapt": "workshop",
+    "cs50w-handoff": "workshop"
+  },
+  "labels": {
+    "duration": "9 client briefs and a final project",
+    "explore": "Choose a client problem or follow the whole studio path.",
+    "reviewTitle": "A café needs your help",
+    "reviewAction": "Meet Maya",
+    "completionTitle": "Ready for opening day",
+    "completionPrompt": "Try a new request in your app. Change the data, test the response and save your source files."
+  },
+  "completion": { "label": "Open my portfolio", "href": "#/cs50w/tools/portfolio" },
+  "credits": "Original client stories, exercises and pixel art by CS Learn Hub. All names and projects are fictional."
+}

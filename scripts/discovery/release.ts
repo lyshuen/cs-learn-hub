@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert'
 import { createHash } from 'node:crypto'
-import { lstatSync, readdirSync, readFileSync } from 'node:fs'
+import { lstatSync, readFileSync, readdirSync } from 'node:fs'
 import { courses } from '../../src/curriculum/fullCourses'
 import { puzzles } from './puzzles'
 import { directory, guidePath, origin, playPath } from './site'
@@ -40,15 +40,19 @@ export function releaseFiles() {
   )
   const files = []
   let interpreter = false
+  let sqlite = false
+  const needsSqlite = !!(courses.cs50sql || courses.cs50w)
   for (const file of readdirSync('dist', { recursive: true, encoding: 'utf8' }).sort()) {
     const stat = lstatSync(`dist/${file}`)
     if (stat.isDirectory()) continue
+    const database = /^assets\/sql-wasm-browser-[\w-]+\.wasm$/.test(file)
     const python = /^assets\/python-[\w-]+\.wasm$/.test(file)
     assert(
       stat.isFile() &&
         (expected.delete(file) ||
           /^assets\/[\w-]+\.(css|js|woff2|png|jpe?g|svg|webp)$/.test(file) ||
-          python),
+          python ||
+          database),
       `Unexpected output: ${file}`,
     )
     const bytes = read(file)
@@ -57,6 +61,14 @@ export function releaseFiles() {
         artwork.some((source) => source.equals(bytes)),
         `Unregistered course image: ${file}`,
       )
+    if (database) {
+      assert(needsSqlite && !sqlite, 'Unexpected SQLite build.')
+      assert(
+        bytes.equals(readFileSync('node_modules/sql.js/dist/sql-wasm-browser.wasm')),
+        'Unexpected SQLite binary.',
+      )
+      sqlite = true
+    }
     if (python) {
       assert(!interpreter, 'Multiple Python interpreters in the build.')
       assert(
@@ -68,6 +80,7 @@ export function releaseFiles() {
     // Vercel's file upload API identifies each static file with its SHA-1 digest.
     files.push({ file, size: bytes.length, sha: createHash('sha1').update(bytes).digest('hex') })
   }
+  assert.equal(sqlite, needsSqlite, 'Check the SQLite worker asset.')
   assert(interpreter, 'Missing the Python workshop interpreter.')
   assert.equal(expected.size, 0, `Missing files: ${[...expected].join(', ')}`)
   return files

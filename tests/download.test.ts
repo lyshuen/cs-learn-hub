@@ -36,5 +36,5 @@ test('the compact path names the same lessons, prerequisites and next step as th
   for (const lesson of foundations.lessons) {
     assert.deepEqual(foundations.after(lesson.id), full.after(lesson.id))
   }
-  assert.equal(foundations.after('conditions')?.id, 'c-values')
+  assert.equal(foundations.after('conditions')?.id, 'cs50x-encoding')
 })

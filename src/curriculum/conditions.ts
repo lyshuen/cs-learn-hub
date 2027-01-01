@@ -1,5 +1,5 @@
+import { meanings, type Rule, stepsOf, symbols } from '../engine/rules'
 import type { Lesson, Task } from '../engine/types'
-import { type Rule, stepsOf, meanings, symbols } from '../engine/rules'
 
 type Scenario = Pick<Rule, 'input' | 'yes' | 'no' | 'op' | 'cutoff' | 'initial'>
 const tide: Scenario = {
@@ -26,6 +26,16 @@ const power: Scenario = {
   cutoff: 2,
   initial: 2,
 }
+const designHints: Record<string, string> = {
+  exact: 'Test the trays just above and below five cups. Should either ring?',
+  cutoff: 'Would admitting a boat at the cutoff use the reserved space?',
+  power: 'Write down the three lowest levels starting at zero. Where should the warning stop?',
+}
+const traceHints: Record<string, string> = {
+  recharge: 'After charging, compare the updated amount with the warning threshold.',
+  ebb: 'Does the new tide level trigger the bridge before the next round begins?',
+  focus: 'Mark each time the updated weight exactly balances the target.',
+}
 function design(
   id: string,
   title: string,
@@ -45,7 +55,7 @@ function design(
     action: 'Test all levels',
     activity: { kind: 'rule', mode: 'design', ...settings, changes: [] },
     hints: [
-      'Try the value right at the boundary. Should the rule act or wait there?',
+      designHints[id] ?? 'Try the value right at the boundary. Should the rule act or wait there?',
       `The rule needs to be true when ${input} is ${sense} ${cutoff}. Match that wording to a comparison.`,
       `One rule is ${input} ${op} ${cutoff}. Test ${cutoff} itself, then try the whole numbers just below and above.`,
     ],
@@ -73,7 +83,8 @@ function trace(
     action: 'Check rounds',
     prompt: `Update ${settings.input} first in each round. Select every round that triggers “${settings.yes}”. The action itself leaves the number alone.`,
     hints: [
-      'Carry the new value into the next round. A plus adds to it and a minus takes away.',
+      traceHints[id] ??
+        'Carry the new value into the next round. A plus adds to it and a minus takes away.',
       `Round 1 changes ${settings.initial} to ${steps[0].value}. Start round 2 from ${steps[0].value}. Is the condition true after that change?`,
       `The values after each change are ${steps.map((s) => s.value).join(', ')}. Select ${rounds.length === 1 ? 'round ' : 'rounds '}${rounds.join(' and ')}.`,
     ],

@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, type ComponentPropsWithoutRef, type ReactNode } from 'react'
 import { courses } from '../curriculum/fullCourses'
+import { lessonState } from '../progress/navigation'
 import { useCourse } from '../app/Course'
 import type { Session } from '../app/useBook'
 import {
@@ -82,7 +83,24 @@ export function PluginInput({ a, answer, change, solved }: PuzzleProps & { a: Pl
   )
 }
 
-export function PluginScene({ activity }: { activity: PluginActivity }) {
+const scenes = new WeakMap<CoursePlugin, ReturnType<typeof loadScene>>()
+function loadScene(loader: NonNullable<CoursePlugin['scene']>) {
+  return lazy(loader)
+}
+
+export function PluginScene({ activity, answer }: { activity: PluginActivity; answer: string }) {
+  const plugin = pluginFor(activity.course, activity.tool)
+  if (plugin?.scene) {
+    const View = scenes.get(plugin) ?? loadScene(plugin.scene)
+    scenes.set(plugin, View)
+    return (
+      <div className="scene plugin-evidence">
+        <EditorBoundary>
+          <View key={activity.exercise} exercise={activity.exercise} answer={answer} />
+        </EditorBoundary>
+      </div>
+    )
+  }
   const { instructions } = exerciseFor(activity)
   return (
     <div className="scene plugin-scene">
@@ -97,7 +115,7 @@ export function PluginScene({ activity }: { activity: PluginActivity }) {
 }
 
 export function PluginWorkshop({ id, session }: { id?: string; session: Session }) {
-  const { course } = useCourse()
+  const { course, lessons } = useCourse()
   const item = courses[course]
   const tool = item.tools?.find((t) => t.id === id && !t.href)
   const plugin = tool && pluginFor(course, tool.id)
@@ -110,6 +128,22 @@ export function PluginWorkshop({ id, session }: { id?: string; session: Session 
       </article>
     )
   const saved = session.pluginDraft(course, tool.id, plugin.version)
+  const completed = lessons.filter((lesson) => lessonState(session.book, lesson.id).complete)
+  const solutions = new Map<string, string>()
+  for (const lesson of completed) {
+    const task = lesson.steps.find((step) => step.role === 'challenge')
+    const a = task?.activity
+    if (!task || a?.kind !== 'plugin' || a.tool !== tool.id || a.course !== course) continue
+    const attempt = session.book.attempts.findLast(
+      (x) =>
+        x.ok &&
+        x.conceptId === lesson.id &&
+        x.taskId === task.id &&
+        x.lessonVersion === lesson.version &&
+        x.version === task.version,
+    )
+    if (attempt && accepts(exerciseFor(a), attempt.answer)) solutions.set(a.exercise, attempt.answer)
+  }
   return (
     <article className="page plugin-workshop">
       <a href={`${item.prefix}/explore`}>Explore {item.name}</a>
@@ -120,6 +154,8 @@ export function PluginWorkshop({ id, session }: { id?: string; session: Session 
           plugin={plugin}
           answer={saved ?? workshop.starter}
           locked={false}
+          completed={completed.map((l) => l.id)}
+          solutions={solutions}
           change={(value) => {
             if (accepts(workshop, value)) session.editPlugin(course, tool.id, plugin.version, value)
           }}

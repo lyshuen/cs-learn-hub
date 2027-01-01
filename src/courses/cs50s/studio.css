@@ -1,0 +1,206 @@
+.s-studio {
+  display: grid;
+  gap: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.s-studio,
+.s-studio * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.s-studio .s-cue,
+.s-work {
+  border-radius: 14px;
+  background: #f5f2ff;
+  color: #272344;
+  padding: 14px;
+  margin: 0;
+}
+.s-studio .s-cue {
+  border-inline-start: 5px solid #845cca;
+  font-weight: 600;
+}
+.s-studio .s-choice {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.s-choice legend,
+.s-work h4 {
+  font-weight: 750;
+  margin: 5px 0;
+}
+.s-choice label,
+.s-studio summary {
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 9px;
+  border: 1px solid #c6bbdb;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.s-studio summary {
+  display: list-item;
+  font-weight: 650;
+}
+.s-choice label:has(:checked) {
+  background: #e7ddff;
+  color: #341b61;
+  border-color: #62429c;
+}
+.s-choice input {
+  accent-color: #643fac;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.s-row,
+.s-stack li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-block: 10px;
+}
+.s-studio a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.s-work a {
+  color: #50308d;
+}
+.s-work :is(button, input, select, textarea) {
+  border: 1px solid #b5a6d1;
+  border-radius: 8px;
+  background: white;
+  color: #30234e;
+  padding: 7px;
+  font: inherit;
+}
+.s-work input[type="number"] {
+  width: 6em;
+}
+.s-work textarea {
+  width: 100%;
+  display: block;
+}
+.s-work button {
+  font-weight: 650;
+  cursor: pointer;
+}
+.s-work button:disabled {
+  opacity: 0.55;
+}
+.s-work button:is(:hover, [aria-pressed="true"]),
+.s-work section > button:first-of-type {
+  background: #543398;
+  color: white;
+}
+.s-grid {
+  display: grid;
+  gap: 16px;
+  margin: 14px 0;
+}
+@container (min-width: 700px) {
+  .s-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.s-work .s-scene {
+  aspect-ratio: 4 / 3;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background-size: cover;
+}
+.s-work .s-scene button {
+  position: absolute;
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+}
+.s-scene img {
+  display: block;
+  width: 100%;
+}
+.s-stack {
+  padding: 0;
+}
+.s-stack li {
+  justify-content: space-between;
+  background: white;
+  border-left: 7px solid;
+  border-radius: 8px;
+  padding: 6px 9px;
+  margin: 3px 0;
+  cursor: grab;
+  box-shadow: 0 1px 3px #29214919;
+}
+.s-stack li.s-hat {
+  margin-top: 18px;
+  border-radius: 16px 16px 6px 6px;
+  background: #fff3cb;
+}
+.s-stack .s-field {
+  font-weight: 650;
+  flex: 1 1 9rem;
+}
+.s-stack .s-field input {
+  width: 100%;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.s-stack span {
+  display: flex;
+  gap: 3px;
+}
+.s-stack button {
+  min-width: 32px;
+}
+.s-work details,
+.s-work section {
+  margin-block: 12px;
+}
+.s-work section {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+}
+.s-work section p {
+  font-size: 0.92em;
+}
+.s-toolbar :is(button, select) {
+  font: inherit;
+  background: white;
+  border: 1px solid #b5a6d1;
+  border-radius: 8px;
+  padding: 8px;
+  color: #39235f;
+  cursor: pointer;
+}
+.s-toolbar button:first-of-type {
+  background: #543398;
+  color: white;
+}
+.s-toolbar button:disabled {
+  opacity: 0.6;
+}
+.s-toolbar small {
+  display: block;
+  flex-basis: 100%;
+}
+.s-studio p {
+  margin: 4px 0;
+}
+.s-studio nav {
+  font-size: 0.93rem;
+  gap: 14px;
+}

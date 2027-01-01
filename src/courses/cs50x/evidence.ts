@@ -1,3 +1,5 @@
+import { evidenceFor } from '../../curriculum/expand'
+import { sources } from '../../curriculum/field'
 import type { Evidence } from '../../curriculum/courseTypes'
 
 function verified(source: string, unit: string[], browser: string[] = []): Evidence {
@@ -6,7 +8,93 @@ function verified(source: string, unit: string[], browser: string[] = []): Evide
 
 // These are review decisions. File presence alone never promotes an activity.
 const c = (file: string) => verified(`c/${file}`, ['c', 'c-reference', 'expression'], ['code'])
+// Reviewed on both desktop and phone in journeys/course.spec.ts.
+// Keep the list explicit. The next addition starts at playable.
+const reviewed = [
+  'cs50x-encoding',
+  'cs50x-channels',
+  'cs50x-directions',
+  'cs50x-blocks',
+  'cs50x-relay',
+  'cs50x-build',
+  'cs50x-formats',
+  'cs50x-diagnose',
+  'cs50x-limits',
+  'cs50x-retry',
+  'cs50x-crate',
+  'cs50x-stages',
+  'cs50x-breakpoint',
+  'cs50x-scan',
+  'cs50x-arguments',
+  'cs50x-meaning',
+  'cs50x-interval',
+  'cs50x-passes',
+  'cs50x-merge',
+  'cs50x-bounds',
+  'cs50x-experiments',
+  'cs50x-rounds',
+  'cs50x-offsets',
+  'cs50x-frames',
+  'cs50x-copies',
+  'cs50x-allocation',
+  'cs50x-diagnostics',
+  'cs50x-short-read',
+  'cs50x-image',
+  'cs50x-containers',
+  'cs50x-resize',
+  'cs50x-unlink',
+  'cs50x-postorder',
+  'cs50x-prefix',
+  'cs50x-division',
+  'cs50x-returns',
+  'cs50x-modules',
+  'cs50x-records',
+  'cs50x-streaks',
+  'cs50x-keys',
+  'cs50x-rank',
+  'cs50x-membership',
+  'cs50x-writes',
+  'cs50x-indexes',
+  'cs50x-transactions',
+  'cs50x-reply',
+  'cs50x-reward',
+  'cs50x-weights',
+  'cs50x-context',
+  'cs50x-network',
+  'cs50x-request',
+  'cs50x-pages',
+  'cs50x-input-rule',
+  'cs50x-fluid',
+  'cs50x-selections',
+  'cs50x-methods',
+  'cs50x-validation',
+  'cs50x-visitors',
+  'cs50x-redirect',
+  'cs50x-escape',
+  'cs50x-fixtures',
+  'cs50x-path',
+  'cs50x-scope',
+  'cs50x-blueprint',
+  'cs50x-checkpoint',
+  'cs50x-revision',
+  'cs50x-handoff',
+]
+const additions = evidenceFor(sources, reviewed, { unit: ['field'], browser: [] })
+for (const id of [
+  'cs50x-encoding',
+  'cs50x-copies',
+  'cs50x-offsets',
+  'cs50x-allocation',
+  'cs50x-checkpoint',
+  'cs50x-revision',
+  'cs50x-handoff',
+]) {
+  additions[id].browser = ['field']
+}
+additions['cs50x-crate'].unit = ['field', 'c-reference']
+for (const id of ['cs50x-rank', 'cs50x-membership']) additions[id].source = 'field/queries'
 export default {
+  ...additions,
   bits: verified(
     'signals',
     ['signals', 'feedbackHistory', 'reviewChoices', 'return', 'explore'],

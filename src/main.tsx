@@ -1,28 +1,29 @@
-import { CoursePicker } from './app/CoursePicker'
 import {
   type CSSProperties,
   lazy,
-  Suspense,
   StrictMode,
+  Suspense,
   useEffect,
   useLayoutEffect,
   useState,
   useSyncExternalStore,
 } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Glyph } from './art/Glyph'
-import type { Browse } from './app/Explore'
-import type { ReviewFilters } from './progress/history'
 import { Course, MoreLessons, useCourse } from './app/Course'
+import { CoursePicker } from './app/CoursePicker'
 import { courseRoute, resumeLink } from './app/courseRoute'
-import { courses, hasUnlisted, type CourseId } from './curriculum/courses'
-import { foundations } from './curriculum/foundations'
-import { useBook } from './app/useBook'
-import { LessonPage } from './app/LessonPage'
-import { followsHere } from './app/LessonEvidence'
-import { Postcard } from './app/Postcard'
-import { returning } from './progress/navigation'
 import { Data } from './app/Data'
+import type { Browse } from './app/Explore'
+import './ui/hub.css'
+import { followsHere } from './app/LessonEvidence'
+import { LessonPage } from './app/LessonPage'
+import { Postcard } from './app/Postcard'
+import { useBook } from './app/useBook'
+import { Glyph } from './art/Glyph'
+import { type CourseId, courses, hasUnlisted } from './curriculum/courses'
+import { foundations } from './curriculum/foundations'
+import type { ReviewFilters } from './progress/history'
+import { returning } from './progress/navigation'
 import './ui/theme.css'
 import './ui/representations.css'
 import './ui/review.css'
@@ -45,6 +46,22 @@ function PreviewUnavailable() {
         </a>
       </div>
     </section>
+  )
+}
+export function HubNav({ page }: { page: string }) {
+  return (
+    <nav className="hub-nav" aria-label="Learning hub">
+      {[
+        ['hub', 'Home'],
+        ['courses', 'Courses'],
+        ['roadmaps', 'Roadmaps'],
+        ['dashboard', 'My learning'],
+      ].map(([id, label]) => (
+        <a key={id} href={'#/' + id} aria-current={id === page ? 'page' : undefined}>
+          {label}
+        </a>
+      ))}
+    </nav>
   )
 }
 const Author = lazy(() => import('./app/Author').catch(() => ({ default: PreviewUnavailable })))
@@ -78,6 +95,10 @@ function subscribeRoute(changed: () => void) {
 }
 const currentRoute = () => location.hash
 const pageNames = new Map([
+  ['hub', 'Home'],
+  ['courses', 'Courses'],
+  ['roadmaps', 'Learning roadmaps'],
+  ['dashboard', 'My learning'],
   ['explore', 'Explore'],
   ['lab', 'Pixel postcard'],
   ['letters', 'Inside a letter'],
@@ -109,7 +130,17 @@ function App() {
   const target = id || (page ? book.last : landing.last) || first
   const lesson = byId.get(target) ?? lessons[0]
   const home = page === 'home' || (!page && landing.home)
+  const portal = ['hub', 'courses', 'dashboard', 'roadmaps'].includes(page)
+  const opening =
+    !page &&
+    !home &&
+    course === 'cs50x' &&
+    lesson.id === 'bits' &&
+    landing.mode !== 'review' &&
+    !book.runs.bits?.complete &&
+    (!book.runs.bits || book.runs.bits.taskId === 'beacon')
   const wantsFull =
+    portal ||
     home ||
     (!page && landing.lookup) ||
     (hasUnlisted && page === 'missing') ||
@@ -175,51 +206,64 @@ function App() {
       >
         Skip to main content
       </button>
-      <header className="header" style={style} data-themed={theme ? '' : undefined}>
-        <div className="shell header-inner">
-          <div className="course-brand">
-            <a className="brand" href={overview}>
-              <img alt="" width="38" height="38" src="/mark.svg" />
-              CS Learn Hub
-            </a>
-            <CoursePicker course={course} page={page} id={id} />
-          </div>
-          <nav className="main-nav" aria-label="Main">
-            <a
-              className="nav-link"
-              href={resume}
-              onClick={(event) => {
-                if (!home && followsHere(event) && returning(book, Date.now(), course)) {
-                  event.preventDefault()
-                  location.hash = overview
-                }
-              }}
-              aria-current={
-                (!page || page === 'learn' || page === 'home') && !review ? 'page' : undefined
-              }
-            >
-              <Glyph name="BookOpen" size={19} />
-              Learn
-            </a>
-            <a
-              className="nav-link"
-              href={`${prefix}/explore`}
-              aria-current={explore ? 'page' : undefined}
-            >
-              <Glyph name="Compass" size={19} />
-              Explore
-            </a>
-            <a className="nav-link" href={`${prefix}/review`} aria-current={review ? 'page' : undefined}>
-              <Glyph name="History" size={19} />
-              Review
-            </a>
-          </nav>
+      <header
+        className={'header hub-header' + (portal ? ' hub-only' : '')}
+        style={style}
+        data-themed={theme ? '' : undefined}
+      >
+        <div className="shell hub-top">
+          <a className="brand" href={portal ? '#/hub' : overview}>
+            <img alt="" width="38" height="38" src="/mark.svg" />
+            CS Learn Hub
+          </a>
+          <HubNav page={page} />
           <a className="device" href={`${prefix}/data`}>
             <Glyph name="HardDrive" size={18} />
             {warning ? 'Memory only' : 'On this device'}
             <span className="sr-only"> · My data</span>
           </a>
         </div>
+        {!portal && (
+          <div className="shell header-inner hub-tools">
+            <div className="course-brand">
+              <CoursePicker course={course} page={page} id={id} />
+            </div>
+            <nav className="main-nav" aria-label="Main">
+              <a
+                className="nav-link"
+                href={resume}
+                onClick={(event) => {
+                  if (!home && followsHere(event) && returning(book, Date.now(), course)) {
+                    event.preventDefault()
+                    location.hash = overview
+                  }
+                }}
+                aria-current={
+                  (!page || page === 'learn' || page === 'home') && !review ? 'page' : undefined
+                }
+              >
+                <Glyph name="BookOpen" size={19} />
+                Learn
+              </a>
+              <a
+                className="nav-link"
+                href={`${prefix}/explore`}
+                aria-current={explore ? 'page' : undefined}
+              >
+                <Glyph name="Compass" size={19} />
+                Explore
+              </a>
+              <a
+                className="nav-link"
+                href={`${prefix}/review`}
+                aria-current={review ? 'page' : undefined}
+              >
+                <Glyph name="History" size={19} />
+                Review
+              </a>
+            </nav>
+          </div>
+        )}
       </header>
       <Course.Provider
         value={{ ...(page === 'data' ? library : path), course, resume, panels: library.panels }}
@@ -263,6 +307,8 @@ function App() {
                 </a>
               </div>
             </section>
+          ) : portal && library.panels ? (
+            <library.panels.HubPage page={page} id={id} session={session} />
           ) : home && library.panels ? (
             <library.panels.Home session={session} />
           ) : page === 'about' ? (
@@ -316,6 +362,7 @@ function App() {
             />
           ) : (
             <LessonPage
+              opening={opening}
               key={lesson.id + mode}
               session={session}
               mode={mode}

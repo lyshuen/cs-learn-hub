@@ -1,17 +1,17 @@
 import { lessonAction } from './lessonAction'
 import '../ui/feedback.css'
-import { useRef } from 'react'
-import { findLessons } from '../curriculum/questions'
 import { ArrowRight, Search } from 'lucide-react'
+import { useRef } from 'react'
 import { Icon } from '../art/Icon'
-import { useCourse } from './Course'
 import { courses } from '../curriculum/fullCourses'
-import { courseRoute } from './courseRoute'
-import { recordFor, reviewChoices, type ReviewRecord, type ReviewFilters } from '../progress/history'
-import { AttemptDetails } from '../ui/AttemptDetails'
+import { findLessons } from '../curriculum/questions'
+import { type ReviewFilters, type ReviewRecord, recordFor, reviewChoices } from '../progress/history'
 import { savedTries } from '../progress/revisit'
-import { Revisit } from './Revisit'
+import { AttemptDetails } from '../ui/AttemptDetails'
+import { useCourse } from './Course'
+import { courseRoute } from './courseRoute'
 import { ReviewLink } from './LessonEvidence'
+import { Revisit } from './Revisit'
 import type { Session } from './useBook'
 
 const age = (days: number) =>
@@ -175,7 +175,7 @@ export function Review({
   remember: (value: ReviewFilters) => void
 }) {
   const { knownConcepts, byId, course } = useCourse()
-  const { first, name, prefix, labels } = courses[course]
+  const { first, name, labels } = courses[course]
   const input = useRef<HTMLInputElement>(null)
   if (courseRoute(hash).id) return <Revisit key={hash} hash={hash} book={session.book} />
   const now = Date.now()
@@ -200,7 +200,7 @@ export function Review({
   }
   return (
     <section className="page review-page">
-      <h1>{prefix === '#' ? 'Review' : `Review ${name}`}</h1>
+      <h1>Review {name}</h1>
       <p className="lead">
         Take another look at a tricky moment or try a new problem. A break never removes your progress.
       </p>

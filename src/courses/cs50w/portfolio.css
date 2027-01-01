@@ -1,0 +1,88 @@
+.page.plugin-workshop:has(.ws-portfolio) {
+  max-width: 76rem;
+}
+.ws-portfolio {
+  gap: 1.15rem;
+}
+.ws-portfolio .ws-picker {
+  align-items: end;
+  gap: 0.9rem;
+}
+.ws-picker label {
+  flex: 1;
+  max-width: 26rem;
+}
+.ws-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.55rem;
+}
+.ws-steps button {
+  padding-inline: 0.65rem;
+  font-size: 0.85rem;
+}
+.ws-wall button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: left;
+}
+.ws-wall small {
+  display: block;
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+.ws-intro {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 80ch;
+}
+.ws-intro .ws-row {
+  gap: 0.4rem 1rem;
+}
+.ws-intro a {
+  font-weight: 650;
+  font-size: 0.93rem;
+  padding: 0.35rem 0;
+}
+.ws-workbench {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: clamp(16px, 2.5vw, 34px);
+}
+.ws-files {
+  min-width: 0;
+  max-width: 100%;
+}
+.ws-files fieldset.ws-row button {
+  font: 600 0.86rem var(--mono);
+  padding: 0.5rem 0.7rem;
+}
+.ws-files p {
+  font-size: 0.91rem;
+  color: var(--slate);
+}
+.ws-files .ws-code textarea {
+  min-height: 17rem;
+}
+.ws-live {
+  border-radius: 1.25rem;
+  padding: clamp(16px, 2.35vw, 28px);
+}
+.ws-between {
+  justify-content: space-between;
+}
+.ws-status {
+  color: var(--butter);
+  font: 600 0.9rem var(--mono);
+}
+@media (max-width: 800px) {
+  .ws-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ws-files .ws-code textarea {
+    min-height: 11rem;
+  }
+}

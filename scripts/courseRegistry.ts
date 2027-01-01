@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import type { CourseContent, CourseManifest } from '../src/curriculum/courseTypes'
@@ -8,7 +8,16 @@ import { origin } from './discovery/site.ts'
 const lessonPages = ['learn', 'practice', 'author']
 const coursePages = ['home', 'explore', 'review', 'data', 'pause', 'about', ...lessonPages]
 const foundationTools = ['lab', 'letters', 'patterns', 'studio']
-const reserved = new Set([...coursePages, ...foundationTools, 'workshop', 'tools'])
+const reserved = new Set([
+  'hub',
+  'courses',
+  'dashboard',
+  'roadmaps',
+  ...coursePages,
+  ...foundationTools,
+  'workshop',
+  'tools',
+])
 const id = (value: unknown) =>
   typeof value === 'string' &&
   /^[a-z][a-z0-9-]{0,100}$/.test(value) &&

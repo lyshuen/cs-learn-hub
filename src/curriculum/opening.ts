@@ -94,16 +94,19 @@ export const opening = [
     'Build a threshold controller',
     'Test a boundary in a changed state',
   ),
-  topic(
-    '1',
-    'c-values',
-    'Reading C',
-    ['events'],
-    'Trace a C variable from declaration to printed output',
-    'An assignment is a permanent equation',
-    'Step through a counter',
-    'Predict a copied value after an edit',
-    'Trace a different assignment order',
-  ),
+  {
+    ...topic(
+      '0',
+      'cs50x-encoding',
+      'One symbol, several bytes',
+      ['conditions'],
+      'A code point names a symbol. UTF-8 writes that number as one or more bytes.',
+      'One visible symbol always takes one byte.',
+      'The harbour sign',
+      'Pack two flags',
+      'Hidden accent, One dinghy, New line, Choose a codebook',
+    ),
+    added: true as const,
+  },
 ]
-export type Concept = ReturnType<typeof topic>
+export type Concept = ReturnType<typeof topic> & { added?: true }

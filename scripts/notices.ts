@@ -10,9 +10,9 @@ const output = [
   read('LICENSE').trim(),
   [
     'Teaching materials and lesson artwork © 2026 CS Learn Hub contributors.',
-    'Adapted from CS50x and CS50P by David J. Malan and the CS50 team at Harvard University.',
+    'Adapted from the nine CS50 courses credited in docs/SOURCES.md by the CS50 team at Harvard University.',
     'We added interactive exercises, new scenarios, illustrations, worked examples and feedback.',
-    'https://cs50.harvard.edu/x/2026/ and https://cs50.harvard.edu/python/',
+    'https://github.com/lyshuen/cs-learn-hub/blob/main/docs/SOURCES.md',
     'CC BY-NC-SA 4.0 — https://creativecommons.org/licenses/by-nc-sa/4.0/',
     'https://github.com/lyshuen/cs-learn-hub/blob/main/CONTENT-LICENSE.md',
   ].join('\n'),

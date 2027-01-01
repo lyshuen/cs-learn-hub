@@ -1,3 +1,4 @@
+import { paths } from '../src/curriculum'
 import { expect, test } from '@playwright/test'
 
 test('follow a question or go back to a helpful idea without losing a draft', async ({ page }) => {
@@ -39,13 +40,17 @@ test('pick a question within a subject without starting it or repeating until th
   const pick = page.getByRole('button', { name: 'Pick a question' })
   const suggestion = page.getByRole('region', { name: 'Suggested question' })
   const questions = new Set<string>()
-  for (let i = 0; i < 3; i++) {
+  const choices = (area: string) =>
+    paths.cs50x.knownConcepts.filter((c) => c.area === area).map((c) => `#/learn/${c.id}`)
+  const sql = choices('7')
+  expect(sql.length).toBe(9)
+  for (let i = 0; i < sql.length; i++) {
     await pick.click()
     await expect(suggestion).toContainText('?')
     questions.add(await suggestion.getByRole('heading').innerText())
-    await expect(suggestion.locator('a.primary')).toHaveAttribute('href', /^#\/learn\/sql-/)
+    expect(sql).toContain(await suggestion.locator('a.primary').getAttribute('href'))
   }
-  expect(questions.size).toEqual(3)
+  expect(questions.size).toEqual(sql.length)
   await expect(page).toHaveURL(/#\/explore$/)
   await expect(page.locator('body')).toHaveJSProperty(
     'scrollWidth',
@@ -54,8 +59,12 @@ test('pick a question within a subject without starting it or repeating until th
   await page.getByRole('combobox', { name: 'Subject' }).selectOption('project')
   await expect(suggestion).toHaveCount(0)
   await pick.click()
+  const href = await suggestion.locator('a.primary').getAttribute('href')
+  expect(choices('project')).toContain(href)
+  const first = paths.cs50x.byId.get(href?.split('/').at(-1) ?? '')?.steps[0]
+  if (!first) throw Error('Missing project step')
   await suggestion.locator('a.primary').click()
-  await expect(page.locator('h1')).toHaveText('Grow a pocket garden')
+  await expect(page.locator('h1')).toHaveText(first.title)
 })
 
 test('the subject link narrows the list and going back keeps a question in reach', async ({ page }) => {

@@ -1,7 +1,7 @@
-import { expect, test, type Page } from '@playwright/test'
-import { key, emptyBook } from '../src/progress/book'
-import { actions, paths } from '../src/curriculum'
+import { expect, type Page, test } from '@playwright/test'
 import { fits, solve } from '../journeys/interact'
+import { actions, paths } from '../src/curriculum'
+import { emptyBook, key } from '../src/progress/book'
 import { chooseCourse, expectCourse } from './coursePicker'
 
 const mainNav = (page: Page, name: string) =>
@@ -22,8 +22,9 @@ test('a new learner can name the ferry, explore every week and start Python inde
   await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })))
   await expect(page.locator('.sign-ferry text')).toHaveText('Tern')
   await expect(page.locator('.course-outline section')).toHaveCount(11)
-  await expect(page.locator('.course-outline .path-part')).toHaveCount(21)
+  await expect(page.locator('.course-outline .path-part')).toHaveCount(80)
   await expect(page.locator('a[href="#/learn/p-project"]')).toBeVisible()
+  await expect(page.locator('a[href="#/learn/p-capstone-handoff"]')).toBeVisible()
   await expect(page.locator('.course-outline a[href="#/learn/py-loop"]')).toHaveCount(0)
   expect(await read(page)).toBeNull()
   await fits(page)
@@ -53,7 +54,7 @@ test('a new learner can name the ferry, explore every week and start Python inde
   await expect(page.locator('h1')).toHaveText('Review CS50P')
   expect(await read(page)).toEqual(saved)
   await chooseCourse(page, 'cs50x')
-  await expect(page.locator('h1')).toHaveText('Review')
+  await expect(page.locator('h1')).toHaveText('Review CS50x')
   await expect(page.locator('.review-list')).not.toContainText('Names, text & numbers')
   await mainNav(page, 'Learn').click()
   await expect(page.getByRole('button', { name: 'Switch 8', exact: true })).toHaveAttribute(
@@ -89,7 +90,7 @@ test('Explore preserves each course’s filters and keeps CS50x Python links wor
   await page.goto('/#/learn/p-variables')
   await page.locator('.trail a').click()
   await expect(subject).toHaveValue('p0')
-  await expect(page.locator('.path-part')).toHaveCount(2)
+  await expect(page.locator('.path-part')).toHaveCount(8)
   await page.goto('/#/learn/p-missing')
   await page.getByRole('link', { name: 'Find a lesson' }).click()
   await expect(page.locator('h1')).toHaveText('Explore CS50P')
@@ -208,7 +209,9 @@ test('a retired review never traps a guest on a missing page and a restore link 
   context,
 }) => {
   const now = Date.now()
-  const saved = actions.apply(emptyBook(), paths.cs50p.lessons[1], { type: 'hint' }, now)
+  const functions = paths.cs50p.byId.get('p-functions')
+  if (!functions) throw Error('Missing functions lesson')
+  const saved = actions.apply(emptyBook(), functions, { type: 'hint' }, now)
   const retired = { ...saved.runs['p-functions'], conceptId: 'p-retired', updated: now + 1 }
   const raw = JSON.stringify({
     ...saved,
@@ -258,6 +261,6 @@ test('a completed Python challenge opens its own editable program from the summa
     /int\(group\) \+ int\(extra\)/,
   )
   await chooseCourse(page, 'cs50p')
-  await expect(page.getByText('1 of 21 lessons complete')).toBeVisible()
+  await expect(page.getByText('1 of 80 lessons complete')).toBeVisible()
   await fits(page)
 })

@@ -14,6 +14,15 @@ export interface EditorProps {
   change: (value: string) => void
   locked: boolean
   exercise?: string
+  /** Independent workshops can show a record of completed lessons in their course. */
+  completed?: string[]
+  /** Latest successful answers from this tool's current lesson challenges, by exercise. */
+  solutions?: ReadonlyMap<string, string>
+}
+
+export interface SceneProps {
+  exercise: string
+  answer: string
 }
 
 export interface DraftFormat {
@@ -24,7 +33,7 @@ export interface DraftFormat {
 export interface LiveCheck {
   worker: () => Worker
   request: (answer: string) => unknown
-  feedback: (result: unknown) => Feedback
+  feedback: (result: unknown, answer?: string) => Feedback
 }
 
 export type PluginExercise = DraftFormat & {
@@ -37,6 +46,7 @@ export interface CoursePlugin {
   id: string
   version: number
   editor?: () => Promise<{ default: ComponentType<EditorProps> }>
+  scene?: () => Promise<{ default: ComponentType<SceneProps> }>
   workshop?: DraftFormat
   exercises?: Record<string, PluginExercise>
 }

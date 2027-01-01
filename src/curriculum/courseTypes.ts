@@ -42,6 +42,7 @@ export interface Course extends CourseManifest {
 }
 
 export interface CourseUnit {
+  icon?: string[]
   concept: Concept
   lesson: Lesson
   question: string

@@ -1,0 +1,28 @@
+{
+  "id": "cs50ai",
+  "name": "CS50 AI",
+  "edition": "CS50 AI",
+  "title": "AI Lab",
+  "source": "https://cs50.harvard.edu/ai/",
+  "first": "cs50ai-agent",
+  "status": "published",
+  "intro": "Give a ferry a goal. Follow its decisions, teach it from examples and test what it gets wrong. Some Python experience helps.",
+  "layout": "outline",
+  "artwork": "assets/lab.svg",
+  "theme": "#12645f",
+  "tools": [
+    { "id": "sandbox", "label": "AI Sandbox" },
+    { "id": "source", "label": "Official course", "href": "https://cs50.harvard.edu/ai/" }
+  ],
+  "lessonTools": { "*": "sandbox" },
+  "labels": {
+    "duration": "7 labs and 12 projects",
+    "explore": "Explore decisions, predictions and mistakes in seven labs.",
+    "reviewTitle": "Follow a decision",
+    "reviewAction": "Enter the lab",
+    "completionTitle": "Your harbour research log",
+    "completionPrompt": "Test your system on a new case. Record what surprised you and where the model failed."
+  },
+  "completion": { "label": "Open my sandbox", "href": "#/cs50ai/tools/sandbox" },
+  "credits": "Original CS Learn Hub experiments, programs and fictional datasets. Browser challenges track practice. Independent project and local lab results are self-reported."
+}

@@ -7,7 +7,7 @@ import { usePython } from './usePython'
 
 const typing = { spellCheck: false, autoComplete: 'off', autoCorrect: 'off', autoCapitalize: 'none' }
 
-function Field({ name, ...props }: ComponentProps<'textarea'> & { name: keyof PythonDraft }) {
+function Field({ name, ...props }: ComponentProps<'textarea'> & { name: keyof typeof limits }) {
   const [paste, warn] = useState<{ previous: string; free: number }>()
   const limit = limits[name]
   const message =
@@ -105,9 +105,11 @@ export function PythonEditor({
   }, [reset])
   const source = useRef<HTMLTextAreaElement>(null)
   const filename = names[file]
-  const update = (field: keyof PythonDraft, value: string) => {
+  const update = (field: keyof typeof limits, value: string) => {
     confirm(undefined)
-    change({ ...draft, [field]: value })
+    const edited = { ...draft, [field]: value }
+    if (edited.plan && field !== 'notes') edited.plan = { ...edited.plan, check: undefined }
+    change(edited)
   }
   const result = job?.state === 'done' ? job.result : undefined
   const output = useRef<HTMLElement>(null)
@@ -281,7 +283,10 @@ export function PythonEditor({
         )}
         {edited && canReset && reset && (
           <>
-            <span role="alert">Replace both files, input and notes with the original?</span>
+            <span role="alert">
+              Replace both files, input and notes with the original?
+              {draft.plan && ' This also clears your project checklist.'}
+            </span>
             <button
               ref={cancel}
               type="button"

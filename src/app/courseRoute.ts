@@ -1,8 +1,12 @@
-import { courses, hasUnlisted, lessonCourse, lessonOwner, type CourseId } from '../curriculum/courses'
+import { type CourseId, courses, hasUnlisted, lessonCourse, lessonOwner } from '../curriculum/courses'
 import type { Book } from '../progress/book'
 import { latestRun, returning } from '../progress/navigation'
 
 const pages = [
+  'hub',
+  'dashboard',
+  'roadmaps',
+  'courses',
   'home',
   'explore',
   'learn',

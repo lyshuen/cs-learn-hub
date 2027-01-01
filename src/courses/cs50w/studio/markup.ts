@@ -1,0 +1,135 @@
+import { lesson } from './model'
+export const markup = [
+  lesson(
+    'tree',
+    'Repair a document tree',
+    'Browsers can close a paragraph early. Inspect the resulting tree and keep navigation, main content and metadata in their proper places.',
+    [
+      ['Where does the tab title belong?', 'head', 'main'],
+      ['A section begins inside a paragraph. What closes first?', 'The paragraph', 'The section'],
+      ['Type the element name for the single dominant content region.', 'main'],
+      ['Can two visible main elements label one document?', 'No', 'Yes'],
+      [
+        'Which tree shows what assistive tools encounter after parsing?',
+        'Live DOM',
+        'Source indentation',
+      ],
+      ['A title appears in the article instead of the tab. Which tag belongs in head?', 'title'],
+      ['Choose the container for a group of primary links.', 'nav', 'aside'],
+    ],
+  ),
+  lesson(
+    'links',
+    'Connect three views',
+    'A link has an href and a meaningful destination. Preserve the filter when returning from details.',
+    [
+      ['Which element follows an address with Enter?', 'Anchor with href', 'Span with a click listener'],
+      ['Which label helps a traveller choose?', 'Accessible sailings', 'Here'],
+      [
+        'From /routes/ type a root-relative link to /piers/ preserving the query q=Bay.',
+        '/piers/?q=Bay',
+      ],
+      ['What does href="#times" select?', 'A matching id', 'A class'],
+      ['Which control changes a setting in place?', 'Button', 'Link to nowhere'],
+      ['A relative href="piers/" on /routes/ opens where?', '/routes/piers/', '/piers/'],
+      ['Which return link keeps a step-free filter?', '/routes/?step=1', '/routes/'],
+    ],
+  ),
+  lesson(
+    'labels',
+    'Name each control',
+    'A label targets the input id. A successful field travels under its name. Native controls follow document order.',
+    [
+      ['A label points to dock. Which attribute must match?', 'id', 'value'],
+      ['Clicking the caption should do what?', 'Focus its input', 'Submit immediately'],
+      ['An input has id="pier" and name="q". Type the value for the label’s for attribute.', 'pier'],
+      ['What happens to a disabled input on submit?', 'Omitted', 'Sent empty'],
+      ['Which is a persistent caption?', 'Visible label', 'Placeholder alone'],
+      ['Two labels focus one input. Check for what?', 'Duplicate ids', 'Shared form method'],
+      [
+        'Which order lets Tab reach the destination first?',
+        'Destination then submit in source',
+        'Positive tabindex on submit',
+      ],
+    ],
+  ),
+  lesson(
+    'query',
+    'Trace a missing parameter',
+    'A GET form serialises named successful controls. Spaces become + and a literal plus becomes %2B in form encoding.',
+    [
+      ['Which field travels for id="pier" name="q"?', 'q', 'pier'],
+      [
+        'An enabled destination appears in the UI but vanishes from the URL. Add which attribute?',
+        'name',
+        'title',
+      ],
+      ['Type the encoded field for name q and value West Bay, without a question mark.', 'q=West+Bay'],
+      ['Is an unchecked checkbox submitted?', 'No', 'As false'],
+      ['Type the encoded value for A+B.', 'A%2BB'],
+      [
+        'Two checked filters have the same name. What preserves them?',
+        'Repeated parameters',
+        'Last value only',
+      ],
+      [
+        'An alternate submit button has name fast and value 1. What does clicking it add?',
+        'fast=1',
+        'fast=true',
+      ],
+    ],
+  ),
+  lesson(
+    'cascade',
+    'Find the winning rule',
+    'Compare matching rules in the same layer and origin. Specificity decides before source order when importance is equal.',
+    [
+      ['Which matches class ticket?', '.ticket', '#ticket'],
+      ['Which beats a plain button selector?', 'button.ticket', 'Another earlier button rule'],
+      ['Type a CSS selector for the element with id fare.', '#fare'],
+      ['Two equal rules compete. Which wins?', 'Later', 'Earlier'],
+      ['Which is more specific?', '.card button', 'button'],
+      ['Why did .card miss id="card"?', 'Wrong selector kind', 'Missing padding'],
+      ['Choose the selector for a direct list child.', 'ul > li', 'ul + li'],
+    ],
+  ),
+  lesson(
+    'sizing',
+    'Fit a narrow counter',
+    'With border-box the declared width includes padding and borders. A Bootstrap row divides its width into twelve columns.',
+    [
+      ['A 300px content box has 12px padding each side. Total width?', '324px', '300px'],
+      ['Keep padding inside a declared width.', 'border-box', 'content-box'],
+      [
+        'Type the outer pixel width as a number for width 320, border-box, padding 8 and border 1.',
+        '320',
+      ],
+      ['Does border-box include margins?', 'No', 'Yes'],
+      ['What fraction is col-4?', 'One third', 'One quarter'],
+      [
+        'A grid item refuses to shrink. What can release its automatic minimum?',
+        'min-width zero',
+        'More padding',
+      ],
+      ['Which Bootstrap pair fills one row?', '5 and 7', '8 and 6'],
+    ],
+  ),
+  lesson(
+    'tokens',
+    'Compile a shared style',
+    'Sass replaces variables during compilation. A browser needs the emitted CSS. Compare the three views after a single token change.',
+    [
+      ['Which is a Sass variable?', '$gap', '.gap'],
+      ['Where does the browser read a compiled margin?', 'CSS file', 'Sass compiler'],
+      ['Given $unit: 6px and padding: $unit * 3, type the emitted value including units.', '18px'],
+      ['Will editing a source file alone update a cached build?', 'No', 'Always'],
+      ['Which can change at runtime with a CSS custom property?', 'var(--gap)', '$gap'],
+      ['Only two pages changed. Inspect the third page’s what?', 'Stylesheet link', 'Form method'],
+      [
+        'Which check catches a broken alternative action?',
+        'Submit both buttons at both widths',
+        'Inspect a screenshot',
+      ],
+    ],
+  ),
+]

@@ -9,11 +9,18 @@ async function load() {
 }
 
 let ready: Promise<WebAssembly.Module> | undefined
-self.onmessage = async ({ data }: MessageEvent<PythonRequest>) => {
+self.onmessage = async ({ data }: MessageEvent<PythonRequest | PythonRequest[]>) => {
   try {
     ready ??= load()
     const module = await ready
     self.postMessage({ state: 'running' })
+    if (Array.isArray(data)) {
+      if (!data.length || data.length > 8) throw Error('Check suite size')
+      const result = []
+      for (const request of data) result.push(await executePython(module, request))
+      self.postMessage({ state: 'done', result })
+      return
+    }
     const result = await executePython(module, data, (output) => {
       self.postMessage({ state: 'preview', output })
     })

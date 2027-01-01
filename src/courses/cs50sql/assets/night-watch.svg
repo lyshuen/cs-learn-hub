@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="640" viewBox="0 0 200 160" shape-rendering="crispEdges">
+  <title>Night watch at the harbour library</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#162449"/><stop offset="1" stop-color="#448399"/></linearGradient>
+    <linearGradient id="glow" x2="0" y2="1"><stop stop-color="#ffe99a" stop-opacity=".53"/><stop offset="1" stop-color="#ffbe63" stop-opacity=".06"/></linearGradient>
+    <pattern id="rain" width="43" height="39" patternUnits="userSpaceOnUse">
+      <path fill="#b3f2ed" opacity=".37" d="M4 8h1v3H4v3H3v-3h1zM36 4h1v3h-1zM23 22h1v5h-1v3h-1v-3h1zM13 34h1v2h-1z"/>
+    </pattern>
+    <pattern id="lights" width="9" height="8" patternUnits="userSpaceOnUse"><path fill="#ffbd75" d="M0 1h2v3H0zM5 1h2v3H5z"/></pattern>
+    <g id="pin"><path d="M0 0h4v5H0z" fill="#9a3a46"/><path d="M0 0h3v3H0z" fill="#f5534a"/><path d="M1 0h1v1H1z" fill="#fff4ce"/></g>
+  </defs>
+  <!-- Window, moon and quays -->
+  <path fill="url(#sky)" d="M0 0h200v90H0z"/>
+  <path fill="#e3f3cd" d="M116 16h10v2h3v3h2v10h-2v3h-3v2h-10v-2h-3v-3h-2V21h2v-3h3z"/>
+  <path fill="#537d9e" d="M88 29h17v-2h12v2h24v2h-11v2H99v-2H88zM128 37h21v-2h11v2h28v2h-60z"/>
+  <path fill="#2e5478" d="M0 40h26v9h10v-8h7v-4h9v17h16v-5h15v-8h7v13h6v-6h19v8h12v-9h9v6h20V43h12v9h32v19H0z"/>
+  <path fill="#1b3455" d="M0 55h17v-9h19v11h34v-2h5v-9h2v-2h5v2h2v15h14v-6h11v-4h7v13h21v-6h10v-5h11v6h11V47h15v6h16v20H0z"/>
+  <path fill="url(#lights)" d="M71 49h12v13H71zM99 58h16v6H99zM141 57h16v6h-16zM170 51h11v12h-11z"/>
+  <path fill="#ffaa65" d="M122 63h2v2h-2zM128 63h4v2h-4zM90 65h5v2h-5z"/>
+  <path fill="#24647a" d="M0 69h200v23H0z"/>
+  <path fill="#3a8a96" d="M0 72h85v1H0zM103 72h22v1h-22zM116 76h36v1h-36zM67 79h24v1H67zM135 83h49v1h-49zM90 86h30v1H90z"/>
+  <path fill="#eaaa62" d="M145 71h9v1h-9zM149 74h4v1h-4zM144 78h9v1h-9zM147 81h4v1h-4zM108 71h8v1h-8zM106 75h6v1h-6z"/>
+  <!-- The night ferry -->
+  <path fill="#112943" d="M77 74h31v2h-2v2h-3v2H82v-2h-3v-2h-2zM92 60h1v10h-1zM86 64h4v5h-4z"/>
+  <path fill="#ff7965" d="M86 64h4v2h-4zM93 60h5v3h-5zM81 77h23v1H81z"/>
+  <path fill="#90d6c6" d="M82 70h18v2h4v2H82zM90 67h8v3h-8z"/>
+  <path fill="#ffe18d" d="M84 71h2v2h-2zM88 71h2v2h-2zM92 71h2v2h-2zM96 71h2v2h-2z"/>
+  <path fill="url(#rain)" d="M0 0h200v92H0z"/>
+  <path fill="#101e37" d="M0 0h15v92H0zM62 0h6v90h-6zM161 0h6v90h-6zM187 0h13v91h-13zM0 87h200v9H0z"/>
+  <path fill="#203954" d="M15 0h2v87h-2zM68 0h2v87h-2zM167 0h2v87h-2zM0 87h200v2H0z"/>
+  <!-- Desk, ledger stack, pooled light -->
+  <path fill="#733f44" d="M0 94h200v66H0z"/>
+  <path fill="#af6250" d="M0 96h200v13H0zM0 112h200v19H0zM0 134h200v22H0z"/>
+  <path fill="#d6825a" d="M0 100h92v2H0zM16 119h168v1H16zM0 146h71v2H0zM176 126h24v1h-24z"/>
+  <path fill="#17243c" d="M159 99h41v16h-41zM170 90h30v8h-30zM165 83h35v7h-35z"/>
+  <path fill="#eab779" d="M162 102h38v8h-38zM173 92h27v4h-27zM168 85h32v3h-32z"/>
+  <path fill="#165469" d="M158 97h42v4h-42zM159 110h41v3h-41zM164 82h36v3h-36z"/>
+  <path fill="#ffcc72" d="M162 103h33v1h-33zM166 107h31v1h-31z"/>
+  <path fill="url(#glow)" d="M37 51h43l65 90H7z"/>
+  <!-- Green anglepoise lamp -->
+  <path fill="#142636" d="M15 102h38v4H15zM19 98h30v4H19zM25 92h16v7H25zM28 92V50h5v42zM23 40h13v13H23zM30 38l25-20 4 6-25 21zM50 15h13v13H50z"/>
+  <path fill="#56b9a3" d="M30 52h2v40h-2zM30 39l23-18 2 2-23 18zM20 98h26v2H20zM51 17h9v9h-9zM25 42h9v9h-9z"/>
+  <path fill="#fabe66" d="M28 44h4v4h-4zM54 19h4v4h-4zM51 46h20v9h-4v4H55v-4h-4z"/>
+  <path fill="#fff5be" d="M40 48h41v4H40zM54 50h14v5H54z"/>
+  <path fill="#112c38" d="M51 26h18v3h5v4h4v6h4v6h3v5H36v-6h3v-6h4v-6h4v-3h4z"/>
+  <path fill="#177366" d="M52 29h16v3h5v5h4v7h4v3H40v-3h3v-6h4v-5h5z"/>
+  <path fill="#41b798" d="M52 30h11v2h4v4h4v8H46v-5h3v-5h3z"/>
+  <path fill="#99dec1" d="M52 32h5v2h-5zM49 35h4v3h-4zM44 44h30v2H44z"/>
+  <!-- Folded chart and red route -->
+  <path fill="#5e3740" d="M50 105l98-10 18 47-110 9z"/>
+  <path fill="#e3a95e" d="M47 102l23-2 5-6 29-2 5 4 37-3 18 46-109 8z"/>
+  <path fill="#ffe3a0" d="M54 104l85-8 15 39-92 8z"/>
+  <path fill="#fdf2c8" d="M56 104l38-4 8 39-39 3z"/>
+  <path fill="#71b7b2" d="M62 109h14v3h7v6h-3v5h7v4h-9v7H67zM87 103h7v10h-5zM105 104h18v3h16v7h-18v6h-8v-6h-8zM123 127h17v4h-17z"/>
+  <path stroke="#c04a47" stroke-dasharray="3 2" stroke-width="1.6" fill="none" d="M71 115l18 15 19-17 22-5"/>
+  <use href="#pin" x="69" y="112"/><use href="#pin" x="87" y="127"/><use href="#pin" x="128" y="105"/>
+  <!-- Brass magnifier -->
+  <path stroke="#17273b" stroke-width="10" d="M122 124l24 21"/>
+  <path stroke="#804949" stroke-width="6" d="M122 124l24 21"/>
+  <path stroke="#f6b452" stroke-width="7" d="M123 125l6 5M142 142l4 3"/>
+  <circle cx="108" cy="114" r="21" fill="#17324a"/>
+  <circle cx="108" cy="113" r="19" fill="#f4ab4d"/>
+  <circle cx="108" cy="113" r="16" stroke="#683e40" stroke-width="2" fill="#ace3cf"/>
+  <path fill="#5cb5ad" d="M98 107h12v-5h7v9h5v7h-7v6h-8v-7h-9z"/>
+  <path fill="#de554a" d="M102 108h3v3h3v3h3v-3h3v-3h3v4h-3v3h-2v2h3v3h2v3h-4v-2h-3v-3h-3v3h-3v2h-3v-4h3v-3h2v-2h-2v-2h-2z"/>
+  <path fill="#fff9ce" d="M94 105h2v-3h3v-3h4v-2h7v2h-6v2h-4v3h-3v4h-3zM97 109h3v3h-3z"/>
+  <path fill="#fff" d="M85 91h2v4h4v2h-4v4h-2v-4h-4v-2h4zM132 93h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/>
+</svg>

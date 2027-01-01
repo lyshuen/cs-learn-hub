@@ -1,0 +1,144 @@
+.casebook,
+.case-results,
+.case-card,
+.case-field {
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.casebook {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.casebook :is(h2, h3, p) {
+  margin: 0;
+}
+.casebook header,
+.case-card,
+.casebook dialog {
+  padding: clamp(0.9rem, 3vw, 1.5rem);
+  border-radius: 1rem;
+  background: white;
+  border: 1px solid #bdd4d3;
+  color: #163443;
+}
+.casebook header {
+  background: #103f45;
+  color: white;
+  display: grid;
+  gap: 0.85rem;
+}
+.casebook header strong {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  color: #a5f3de;
+}
+.casebook header a {
+  color: white;
+  text-decoration: underline;
+}
+.casebook header .secondary {
+  color: #0c4443;
+  background: white;
+}
+.casebook fieldset.case-steps {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+  gap: 0.4rem;
+}
+.case-steps button {
+  border: 1px solid #b7d2d0;
+  border-radius: 0.65rem;
+  background: white;
+  color: #124c4e;
+  font-weight: 700;
+  min-height: 46px;
+  padding: 0.5rem;
+}
+.case-steps button[aria-pressed="true"] {
+  background: #086059;
+  color: white;
+  border-color: #086059;
+}
+.casebook :is(button, input) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  min-width: 0;
+}
+.casebook :where(.sql-tools) label {
+  min-width: 0;
+  max-width: 100%;
+}
+.casebook input[type="file"] {
+  width: 100%;
+  display: block;
+  margin: 0.5rem 0;
+}
+.case-field {
+  gap: 0.3rem;
+}
+.casebook .case-field strong {
+  color: #09645e;
+  font-family: var(--mono);
+}
+.case-field textarea {
+  background: #f2f8f8;
+  border: 1px solid #719697;
+  padding: 0.85rem;
+  border-radius: 0.65rem;
+  color: #102e3e;
+  line-height: 1.55;
+  width: 100%;
+  font-family: var(--mono);
+  resize: vertical;
+}
+.case-field small {
+  justify-self: end;
+}
+.casebook fieldset {
+  border: 1px solid #b7d2d0;
+  border-radius: 0.65rem;
+  min-width: 0;
+}
+.casebook legend {
+  font-weight: 700;
+}
+.casebook fieldset label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 0.55rem 0;
+}
+.casebook input[type="checkbox"] {
+  accent-color: #086059;
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.casebook [role="status"]:not(:empty) {
+  border-left: 4px solid #08766a;
+  padding: 0.6rem 0.9rem;
+  background: #e3f5f3;
+  font-weight: 600;
+}
+.casebook dialog {
+  max-width: min(27rem, 90vw);
+  max-height: 90vh;
+  overflow: auto;
+  margin: auto;
+}
+.casebook dialog::backdrop {
+  background: #0c2439ab;
+}
+.casebook dialog p {
+  margin: 0.8rem 0;
+}
+.case-results h3 {
+  margin-bottom: 0.5rem;
+}

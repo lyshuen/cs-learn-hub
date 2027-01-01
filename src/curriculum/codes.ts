@@ -1,5 +1,5 @@
+import { codeWidth, groups } from '../engine/representations'
 import type { Lesson, Task } from '../engine/types'
-import { groups, codeWidth } from '../engine/representations'
 
 function radio(
   id: string,
@@ -11,6 +11,14 @@ function radio(
   role: Task['role'] = 'review',
   grouped = true,
 ): Task {
+  const clues: Record<string, string> = {
+    read: 'Mark four equal groups across the eight bits. Keep leading zeros in each group.',
+    flag: 'Measure one codebook entry, then step through the message by that many bits.',
+    lamp: 'Mark the end of each two-bit group before looking up any letters.',
+    north: 'Look up each compass letter separately, starting with N.',
+    repair: 'Use the new table for every letter, even when the word is familiar.',
+    reef: 'Keep a place in your message for every group, including consecutive identical groups.',
+  }
   const parts = groups(word, alphabet)
   const width = codeWidth(alphabet)
   return {
@@ -22,7 +30,8 @@ function radio(
     action: mode === 'encode' ? 'Send message' : 'Check message',
     activity: { kind: 'code', word, alphabet, mode, grouped, live: role === 'explore' },
     hints: [
-      `Each letter uses exactly ${width} bits. Keep the leading zeros. Begin with the first group on the left.`,
+      clues[id] ??
+        `Each letter uses exactly ${width} bits. Keep the leading zeros. Begin with the first group on the left.`,
       `The first group, ${parts[0]}, means ${word[0]}. Move across ${width} places to find where the next group starts.`,
       `${parts.map((part, i) => `${part} = ${word[i]}`).join(', ')}. The message ${parts.join(' ')} reads ${word}.`,
     ],

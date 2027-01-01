@@ -1,0 +1,160 @@
+.r-studio {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.r-studio header {
+  background: #d8f3ec;
+  color: #08463d;
+  border-left: 5px solid #037565;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.r-studio pre,
+.r-studio .r-code {
+  font:
+    0.92rem / 1.55 "JetBrains Mono Variable",
+    monospace;
+  background: #102f38;
+  color: #e4faf5;
+  padding: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+  max-height: 28rem;
+  overflow: auto;
+  margin: 0;
+}
+.r-studio :is(select, textarea, input[type="number"]) {
+  width: 100%;
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid #668b86;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 1rem;
+  margin-top: 6px;
+  box-sizing: border-box;
+}
+.r-studio textarea {
+  resize: vertical;
+}
+.r-choice {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  display: grid;
+  gap: 7px;
+}
+.r-choice legend,
+.r-studio summary {
+  font-weight: 700;
+  padding: 5px 0;
+}
+.r-choice label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f3faf7;
+  border: 1px solid #73928b;
+  color: #193d36;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+}
+.r-choice label:has(:checked) {
+  background: #d1f2e8;
+  box-shadow: inset 0 0 0 2px #03675a;
+}
+.r-choice input {
+  accent-color: #00675a;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.r-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+}
+.r-tools button {
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: #e6f4ee;
+  color: #12483f;
+  border: 1px solid #58887c;
+  cursor: pointer;
+  font-weight: 700;
+}
+.r-tools button[aria-pressed="true"],
+.r-console button:first-child {
+  background: #056356;
+  color: white;
+}
+.r-studio a {
+  text-decoration: underline;
+}
+.r-studio summary {
+  cursor: pointer;
+}
+.r-studio figure {
+  margin: 0;
+}
+.r-studio img {
+  width: 100%;
+  max-width: 550px;
+}
+.r-table {
+  max-width: 100%;
+  overflow: auto;
+  max-height: 300px;
+}
+.r-table table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+}
+.r-table :is(td, th) {
+  text-align: left;
+  padding: 6px 10px;
+  border: 1px solid #8aa49e;
+  white-space: nowrap;
+}
+.r-table th {
+  background: #d8f3ec;
+  color: #12483f;
+}
+.r-instrument {
+  border: 1px solid #7eaba4;
+  border-radius: 10px;
+  padding: 6px 12px;
+}
+.r-instrument input {
+  display: block;
+  padding: 7px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+.r-instrument svg {
+  width: 100%;
+  max-width: 420px;
+}
+.r-instrument .r-tools button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+main:has(.r-studio) :is(p, h1, code, pre, a, button) {
+  overflow-wrap: anywhere;
+}

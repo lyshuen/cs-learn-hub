@@ -1,3 +1,4 @@
+import { codingTasks } from '../../curriculum/cs50p/practice'
 import { pyLabCode, pyLabValues, type PyLab } from '../pyLab'
 import type { PythonDraft } from './draft'
 import type { Lesson, Task } from '../types'
@@ -130,9 +131,14 @@ export function lessonFiles(a: PyLab, answer: string): PythonDraft | undefined {
 }
 
 export function workshopExample(book: Book, lesson: Lesson, task: Task) {
-  if (task.activity.kind !== 'pyLab') return
   const solved = book.attempts.findLast(
     (a) => a.conceptId === lesson.id && a.taskId === task.id && a.version === task.version && a.ok,
   )
-  if (solved) return lessonFiles(task.activity, solved.answer)
+  if (!solved) return
+  const a = task.activity
+  if (a.kind === 'pyLab') return lessonFiles(a, solved.answer)
+  if (a.kind === 'plugin' && a.course === 'cs50p' && a.tool === 'practice') {
+    const trial = codingTasks.get(a.exercise)
+    if (trial?.exercise.valid(solved.answer)) return trial.draft(solved.answer)
+  }
 }

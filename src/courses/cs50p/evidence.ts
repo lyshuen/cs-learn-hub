@@ -1,3 +1,5 @@
+import { evidenceFor } from '../../curriculum/expand'
+import { sources } from '../../curriculum/cs50p/practice'
 import type { Evidence } from '../../curriculum/courseTypes'
 
 function verified(source: string, unit: string[], browser: string[] = []): Evidence {
@@ -6,7 +8,72 @@ function verified(source: string, unit: string[], browser: string[] = []): Evide
 
 const python = (file: string) =>
   verified(`cs50p/${file}`, ['cs50p', 'pyLab', 'pythonWorkshop'], ['cs50p', 'pyLab', 'pythonWorkshop'])
+
+// Keep this list explicit so a new addition starts as playable until checked.
+const reviewed = [
+  'p-run',
+  'p-dialogue',
+  'p-tidy',
+  'p-precision',
+  'p-defaults',
+  'p-packets',
+  'p-command',
+  'p-dispatch',
+  'p-threshold',
+  'p-room',
+  'p-countdown',
+  'p-choose-loop',
+  'p-steps',
+  'p-transitions',
+  'p-stream',
+  'p-aliases',
+  'p-rows',
+  'p-garden',
+  'p-diagnose',
+  'p-narrow',
+  'p-end-input',
+  'p-rain',
+  'p-imports',
+  'p-samples',
+  'p-argv',
+  'p-packages',
+  'p-reply',
+  'p-sky',
+  'p-pure',
+  'p-partitions',
+  'p-raises',
+  'p-discovery',
+  'p-returns-desk',
+  'p-count-lines',
+  'p-sort-key',
+  'p-roundtrip',
+  'p-pixels',
+  'p-ledger',
+  'p-full-field',
+  'p-captures',
+  'p-validators',
+  'p-shelf',
+  'p-reservation',
+  'p-construct',
+  'p-invariant',
+  'p-factory',
+  'p-lengths',
+  'p-calendar',
+  'p-scope',
+  'p-annotations',
+  'p-options',
+  'p-unpack',
+  'p-lazy',
+  'p-trail',
+  'p-capstone-scope',
+  'p-capstone-design',
+  'p-capstone-build',
+  'p-capstone-revise',
+  'p-capstone-handoff',
+]
+
 export default {
+  ...evidenceFor(sources, reviewed, { unit: ['pythonPractice'], browser: ['pythonPractice'] }),
   'p-variables': python('basics/functions'),
   'p-functions': python('basics/functions'),
   'p-conditions': python('basics/conditions'),

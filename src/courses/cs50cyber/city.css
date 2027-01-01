@@ -1,0 +1,167 @@
+.cy-city {
+  color: #182b48;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  text-align: left;
+  width: 100%;
+}
+.cy-city * {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+.cy-city fieldset,
+.cy-city details,
+.cy-card {
+  margin: 0.75rem 0;
+  border: 1px solid #b8cce1;
+  border-radius: 14px;
+  padding: 12px;
+  background: #fff;
+}
+.cy-city legend,
+.cy-city summary,
+.cy-city strong,
+.cy-city h2,
+.cy-city h3 {
+  font-weight: 750;
+  color: #193860;
+}
+.cy-city summary {
+  cursor: pointer;
+  padding: 0.3rem;
+}
+.cy-city p,
+.cy-city h2,
+.cy-city h3 {
+  margin: 0.6rem 0;
+}
+.cy-city label {
+  display: grid;
+  gap: 6px;
+  margin: 0.55rem 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+.cy-city .cy-option {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px;
+  border: 1px solid #b5cbe1;
+  border-radius: 9px;
+  background: white;
+  cursor: pointer;
+}
+.cy-city .cy-option:has(:checked) {
+  background: #e7f5ff;
+  border-color: #215da3;
+}
+.cy-city .cy-option input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: #244d99;
+}
+.cy-city .cy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.cy-city button {
+  padding: 8px 11px;
+  min-height: 44px;
+  white-space: normal;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  background: white;
+  color: #174071;
+  border: 1px solid #91afcd;
+  cursor: pointer;
+}
+.cy-city button:hover {
+  background: #dcf3ff;
+}
+.cy-city button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+.cy-city button[aria-pressed="true"],
+.cy-city .cy-primary {
+  background: #204385;
+  color: white;
+}
+.cy-city .cy-trace {
+  padding: 12px;
+  border-radius: 12px;
+  background: #102f50;
+  color: #fff;
+}
+.cy-trace div {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 6px 0;
+}
+.cy-trace b {
+  color: #83edd1;
+  font-variant-numeric: tabular-nums;
+}
+.cy-city textarea,
+.cy-city select,
+.cy-city input:not([type="radio"], [type="checkbox"]) {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #88a6c1;
+  border-radius: 8px;
+  color: #152a48;
+  background: white;
+  font: inherit;
+  font-weight: 400;
+}
+.cy-city textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+.cy-city a {
+  color: #174f8d;
+  text-decoration: underline;
+  display: inline-block;
+  margin: 0.5rem 0.5rem 0.5rem 0;
+}
+.cy-city .cy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 12px;
+}
+.cy-city .cy-metric {
+  display: grid;
+  background: #eaf3ff;
+  border-radius: 12px;
+  padding: 12px;
+}
+.cy-city :focus-visible {
+  outline: 3px solid #b54900;
+  outline-offset: 2px;
+}
+.cy-city .cy-badge {
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #175d58;
+}
+
+.cy-scene {
+  background: #edf6ff;
+  padding: 14px;
+  border-radius: 14px;
+}
+.cy-scene > p,
+.cy-city .cy-sim p {
+  color: #182b48;
+}

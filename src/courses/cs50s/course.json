@@ -1,0 +1,28 @@
+{
+  "id": "cs50s",
+  "name": "CS50 Scratch",
+  "title": "Creative Coding Studio",
+  "source": "https://cs50.harvard.edu/scratch/",
+  "edition": "CS50 Scratch",
+  "first": "cs50s-stage",
+  "status": "published",
+  "layout": "outline",
+  "artwork": "assets/harbour.svg",
+  "theme": "#7642ad",
+  "intro": "Direct a seaside story, animate a cast and design an interactive game with Scratch blocks.",
+  "tools": [
+    { "id": "studio", "label": "Creative Coding Studio" },
+    { "id": "source", "label": "Official course", "href": "https://cs50.harvard.edu/scratch/" }
+  ],
+  "lessonTools": { "*": "studio" },
+  "labels": {
+    "duration": "9 projects including the final project",
+    "explore": "Build interactive stories, games and animations.",
+    "reviewTitle": "Revisit your scripts",
+    "reviewAction": "Review a script",
+    "completionTitle": "Your creative portfolio",
+    "completionPrompt": "Reopen your project in Scratch and demonstrate all nine requirements."
+  },
+  "completion": { "label": "Open my portfolio", "href": "#/cs50s/tools/studio" },
+  "credits": "Original scenes and exercises. Scratch is a project of the Scratch Foundation. Hub checks do not submit official work."
+}

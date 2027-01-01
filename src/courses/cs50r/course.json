@@ -1,0 +1,28 @@
+{
+  "id": "cs50r",
+  "name": "CS50R",
+  "title": "Data Science Studio",
+  "source": "https://cs50.harvard.edu/r/",
+  "edition": "CS50R",
+  "first": "cs50r-console",
+  "status": "published",
+  "layout": "outline",
+  "artwork": "assets/harbour.svg",
+  "theme": "#006759",
+  "intro": "Investigate missing passengers, compare weather stations and chart a changing city. Work through a small example or run your own R script.",
+  "tools": [
+    { "id": "studio", "label": "Data Science Studio" },
+    { "id": "source", "label": "Official course", "href": "https://cs50.harvard.edu/r/" }
+  ],
+  "lessonTools": { "*": "studio" },
+  "labels": {
+    "duration": "6 investigations and an R package",
+    "explore": "Explore data, test ideas and share reproducible results in R.",
+    "reviewTitle": "Revisit your findings",
+    "reviewAction": "Review a finding",
+    "completionTitle": "Your research portfolio",
+    "completionPrompt": "Export your package, check it locally and rehearse the demonstration."
+  },
+  "completion": { "label": "Open my portfolio", "href": "#/cs50r/tools/studio" },
+  "credits": "Original practice with synthetic data. Hub checks cover practice only. Complete package development in RStudio and submit official work separately."
+}

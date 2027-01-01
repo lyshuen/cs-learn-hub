@@ -1,5 +1,5 @@
-import { nextFocus } from './navigation'
 import { expect, test } from '@playwright/test'
+import { nextFocus } from './navigation'
 
 test('the facilitator can rehearse and a new browser profile opens with its own guest work', async ({
   page,
@@ -12,7 +12,7 @@ test('the facilitator can rehearse and a new browser profile opens with its own 
   await page.reload()
   await expect(eight).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('link', { name: 'Explore', exact: true }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Explore')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Explore CS50x')
   await page.getByRole('link', { name: 'Learn', exact: true }).click()
   await expect(eight).toHaveAttribute('aria-pressed', 'true')
 

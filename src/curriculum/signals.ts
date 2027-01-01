@@ -186,7 +186,11 @@ function readout(
     action: 'Check reading',
     activity: { kind: 'read', pattern, placeLabels: false },
     hints: [
-      'Start at the right. Double each time you move left, even if the light is off.',
+      id === 'tide'
+        ? 'Write five place values above the gauge before adding up the lit positions.'
+        : id === 'empty'
+          ? 'Does any position contribute its value when the switch is off?'
+          : 'Start at the right. Double each time you move left, even if the light is off.',
       `From left to right, the places are worth ${weights.join(', ')}. Keep only places marked 1.`,
       lit.length
         ? `${lit.join(' + ')} = ${Number.parseInt(pattern, 2)}. Off places keep the other lights in position.`

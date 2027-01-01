@@ -1,38 +1,38 @@
-import type { PluginActivity } from './plugin'
-import type { Maker } from './maker'
-import type { Trade } from './trade'
-import type { Pipeline } from './pipeline'
-import type { Render } from './render'
-import type { Visits } from './visits'
-import type { Dispatch } from './dispatch'
-import type { Listener } from './listener'
-import type { Cascade } from './cascade'
-import type { Markup } from './markup'
-import type { Report } from './report'
-import type { Neighbor } from './neighbor'
-import type { Decision } from './decision'
 import type { Aggregate } from './aggregate'
+import type { Route } from './blocks'
+import type { Buckets } from './buckets'
+import type { Cascade } from './cascade'
+import type { Chain } from './chain'
+import type { Program } from './code/activity'
+import type { Decision } from './decision'
+import type { Dispatch } from './dispatch'
+import type { File } from './file'
+import type { Growth } from './growth'
 import type { Join } from './join'
-import type { Query } from './query'
+import type { Line } from './line'
+import type { Listener } from './listener'
+import type { Maker } from './maker'
+import type { Markup } from './markup'
+import type { Memory } from './memory'
+import type { Neighbor } from './neighbor'
+import type { Pipeline } from './pipeline'
+import type { PluginActivity } from './plugin'
+import type { PyData } from './pyData'
 import type { PyInput } from './pyInput'
 import type { PyLab } from './pyLab'
-import type { PyData } from './pyData'
 import type { PyLoop } from './pyLoop'
-import type { Buckets } from './buckets'
-import type { Tree } from './tree'
-import type { Line } from './line'
-import type { Chain } from './chain'
-import type { File } from './file'
-import type { Memory } from './memory'
-import type { Growth } from './growth'
-import type { Sort } from './sort'
+import type { Query } from './query'
+import type { Render } from './render'
+import type { Report } from './report'
+import type { Row } from './row'
+import type { Rule } from './rules'
 import type { Search } from './search'
 import type { Shared } from './shared'
+import type { Sort } from './sort'
 import type { Tape } from './tape'
-import type { Row } from './row'
-import type { Program } from './code/activity'
-import type { Rule } from './rules'
-import type { Route } from './blocks'
+import type { Trade } from './trade'
+import type { Tree } from './tree'
+import type { Visits } from './visits'
 export interface CodeActivity {
   kind: 'code'
   alphabet: string
@@ -109,7 +109,20 @@ export interface Task {
   insight: string
   explanation: string
 }
+export interface PracticeCase {
+  tables?: { name: string; columns: string[]; rows: (string | number | null)[][] }[]
+  code?: string
+  exactCase?: boolean
+  cue: string
+  prompt: string
+  answer: string
+  misconception: string
+  feedback: string
+  reason: string
+}
+
 export interface Lesson {
+  practice?: PracticeCase
   id: string
   version: number
   minutes: number
@@ -119,6 +132,7 @@ export interface Lesson {
   takeaway: string
   bridge: string
   deeper: string
+  independent?: { title: string; prompt: string }
 }
 
 export interface Feedback {

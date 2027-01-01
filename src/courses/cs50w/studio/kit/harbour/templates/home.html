@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour desk</title>
+<style>
+body {font: 1.1rem/1.5 system-ui; margin: auto; max-width: 42rem; padding: 1rem; color: #103944; overflow-wrap: anywhere}
+button, input, select {font: inherit; padding: .4rem; max-width:100%; box-sizing:border-box}
+button {background:#155568;color:white;border:0;border-radius:.3rem;cursor:pointer}
+</style>
+<main>
+<h1>Harbour desk</h1>
+<h2>My piers</h2>
+<p>{{ saved|join:", "|default:"No stops yet" }}</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Save pier</button></form>
+<h2>Equipment</h2>
+{% if visitor.is_authenticated %}Signed in as {{ visitor }}{% else %}<a href="/sign-in/">Staff sign in</a>{% endif %}
+<form method="get"><label>Code <input name="q" value="{{ query }}"></label><button type="submit">Find</button></form>
+{% for loan in loans %}
+<p>{{ loan.code }} · {{ loan.desk }} · {{ loan.returned|yesno:"Returned,Out" }}</p>
+{% if visitor == loan.owner and not loan.returned %}
+<form method="post" action="{% url 'close' loan.pk %}">{% csrf_token %}<button type="submit">Return {{ loan.code }}</button></form>
+{% endif %}
+{% empty %}<p>No matching loans</p>{% endfor %}
+<button type="button" id="refresh" hidden>Count open loans</button>
+<output aria-live="polite"></output>
+</main>
+<script>
+const refresh = document.querySelector("#refresh")
+refresh.hidden = false
+refresh.onclick = async () => {
+  refresh.disabled = true
+  const result = document.querySelector("output")
+  try {
+    const response = await fetch("/stock/")
+    if (!response.ok) throw Error()
+    result.textContent = `Open loans: ${(await response.json()).open}`
+  } catch {
+    result.textContent = "Count unavailable. Try again."
+  } finally {
+    refresh.disabled = false
+  }
+}
+</script></html>

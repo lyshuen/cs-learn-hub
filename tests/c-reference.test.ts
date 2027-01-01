@@ -1,3 +1,4 @@
+import { station } from '../src/curriculum/field'
 import { findCompiler } from '../scripts/runtimes'
 import { sharedCode } from '../src/engine/shared'
 import test from 'node:test'
@@ -20,7 +21,16 @@ test('the published C examples agree with a C17 compiler', {
   try {
     const source = ['#include <stdio.h>']
     const calls: string[] = []
-    const expected: string[] = []
+    // The crate lab only rearranges authored C fragments. Compile those exact fragments.
+    for (const id of ['try', 'guide', 'apply', 'review-1', 'review-2', 'review-3', 'review-4']) {
+      const code = station(`cs50x-crate-${id}`).exercise.example
+      source.push(code.replace('int main(void)', 'int check_crates(void)'))
+    }
+    calls.push(
+      'if(check_crates()!=0 || batches(1,0)!=-1 || batches(19,6)!=3 || loose(13,6)!=1 || fee(18)!=9 || boxes(12)!=2 || boxes(13)!=3) return 1;',
+    )
+    calls.push('slip(0);puts("");slip(16);puts("");slip(17);puts("");')
+    const expected: string[] = ['0 0', '2 0', '2 1']
     let reads = 0
     for (const lesson of lessons) {
       for (const task of [...lesson.steps, ...lesson.reviews]) {

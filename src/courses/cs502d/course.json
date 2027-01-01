@@ -1,0 +1,28 @@
+{
+  "id": "cs502d",
+  "name": "CS50 2D",
+  "title": "Game Development Studio",
+  "source": "https://cs50.harvard.edu/games/",
+  "edition": "CS50 2D",
+  "first": "cs502d-launch",
+  "status": "published",
+  "layout": "outline",
+  "artwork": "assets/harbour.svg",
+  "theme": "#175e83",
+  "intro": "Trace a jump, design a level and debug a physics puzzle. Learn Lua as you build your own arcade.",
+  "tools": [
+    { "id": "studio", "label": "Game Development Studio" },
+    { "id": "source", "label": "Official course", "href": "https://cs50.harvard.edu/games/" }
+  ],
+  "lessonTools": { "*": "studio" },
+  "labels": {
+    "duration": "8 projects and an original game",
+    "explore": "Explore Lua, game loops, animation and physics with LÖVE.",
+    "reviewTitle": "Replay a challenge",
+    "reviewAction": "Review a mechanic",
+    "completionTitle": "Your game portfolio",
+    "completionPrompt": "Test your original game in LÖVE 11.5 and rehearse your gameplay demonstration."
+  },
+  "completion": { "label": "Open My Arcade", "href": "#/cs502d/tools/studio" },
+  "credits": "Original practice scenes. Complete the official assignments and submit your own work separately."
+}

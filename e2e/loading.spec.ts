@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { binary } from '../src/curriculum/signals'
 test('a guest can use the first experiment without requesting later lessons', async ({ page }) => {
   const js = await page.goto('/')
   expect(js?.status()).toBe(200)
@@ -10,6 +11,8 @@ test('a guest can use the first experiment without requesting later lessons', as
       .filter((e) => /\.js$/.test(e.name))
       .reduce((sum, e) => sum + (e as PerformanceResourceTiming).decodedBodySize, 0),
   )
+  const opening = await page.locator('script#opening-lesson').textContent()
+  expect(JSON.parse(opening ?? 'null')).toEqual(JSON.parse(JSON.stringify(binary)))
   expect(bytes).toBeGreaterThan(1)
   expect(bytes).toBeLessThan(340000)
 })
@@ -55,7 +58,7 @@ test('a guest can finish the foundations while disconnected', async ({ page }) =
   await page.route('**/assets/*.js', (route) => route.abort())
   await page.getByRole('button', { name: 'Finish lesson' }).click()
   await expect(page.getByText(conditions.takeaway, { exact: true })).toBeVisible({ timeout: 1500 })
-  await expect(page.locator('a[href="#/learn/c-values"]')).toBeVisible()
+  await expect(page.locator('a[href="#/learn/cs50x-encoding"]')).toBeVisible()
   await page.getByRole('link', { name: 'Try a fresh challenge' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(conditions.reviews[0].title)
 })

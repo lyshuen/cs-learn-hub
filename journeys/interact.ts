@@ -1,26 +1,31 @@
+import { expect, type Page } from '@playwright/test'
+import { pluginJourneys } from '../src/curriculum/generated/journeys'
+import { example } from '../src/engine/author'
+import { blockLabels, tokens } from '../src/engine/blocks'
 import { steps } from '../src/engine/sequence'
 import { moveNames, moves } from '../src/engine/sort'
-import { tokens, blockLabels } from '../src/engine/blocks'
-import { expect, type Page } from '@playwright/test'
-import { example } from '../src/engine/author'
-import { pluginJourneys } from '../src/curriculum/generated/journeys'
 import type { Task } from '../src/engine/types'
 
 // A loading notice also has a heading. Wait for the requested page before inspecting it.
 export const guestPages = {
   '': 'Light the lighthouse',
   home: 'Light the lighthouse',
+  hub: 'Learn computer science by doing.',
+  dashboard: 'My learning',
+  courses: 'All courses',
+  roadmaps: 'Learning roadmaps',
   cs50p: 'Introduction to programming with Python',
   'cs50p/explore': 'Explore CS50P',
   'cs50p/review': 'Review CS50P',
   'cs50p/workshop': 'Python workshop',
-  review: 'Review',
-  explore: 'Explore',
+  review: 'Review CS50x',
+  explore: 'Explore CS50x',
   'learn/retired': 'We couldn’t find that lesson',
   lab: 'Pixel postcard',
   letters: 'Inside a letter',
   patterns: 'Draw with code',
   studio: 'Pocket studio',
+  'cs50x/tools/field': 'Project workbench',
   about: 'About CS Learn Hub',
   data: 'My data',
   pause: 'A good place to pause',
@@ -28,7 +33,7 @@ export const guestPages = {
 
 export async function openUnavailablePreview(page: Page) {
   await page.goto('/#/explore')
-  await expect(page.locator('h1')).toHaveText('Explore')
+  await expect(page.locator('h1')).toHaveText('Explore CS50x')
   await page.route('**/assets/*.js', (route) => route.abort())
   await page.getByRole('link', { name: 'Author preview' }).click()
   await expect(page.locator('h1')).toHaveText('Author preview is unavailable')

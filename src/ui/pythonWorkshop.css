@@ -236,6 +236,47 @@
   font-family: inherit;
   font-weight: 430;
 }
+.pp-plan fieldset {
+  min-width: 0;
+  margin: 1.2rem 0;
+  border: 1px solid var(--slate);
+  padding: 1rem;
+  border-radius: 0.75rem;
+}
+.pp-plan legend,
+.pp-plan label {
+  font-weight: 650;
+}
+.pp-plan label {
+  display: grid;
+  gap: 0.5rem;
+}
+.pp-plan textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem;
+  resize: vertical;
+  border: 1px solid var(--slate);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 400;
+}
+.pp-plan .pp-tick {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0.5rem 0;
+}
+.pp-plan input {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+.pp-plan p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
 .py-source button:focus-visible,
 .py-source textarea:focus-visible {
   outline-color: #ffdc82;

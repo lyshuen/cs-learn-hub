@@ -1,7 +1,7 @@
-import { lessonState, reviewState } from './navigation'
 import type { Lesson } from '../engine/types'
 import type { Book } from './book'
 import { afterFeedback } from './feedback'
+import { lessonState, reviewState } from './navigation'
 
 const day = 86_400_000
 const windows = [
@@ -55,7 +55,7 @@ export function evidence(book: Book, lesson: Lesson, now: number) {
             : now >= close
               ? 'missed'
               : 'due'
-    return { target, state, attempt, days: Math.round(((attempt?.at ?? now) - finish) / day) }
+    return { target, state, attempt, open, days: Math.round(((attempt?.at ?? now) - finish) / day) }
   })
   const due = recall.find((w) => w.state === 'due')?.target
   return {

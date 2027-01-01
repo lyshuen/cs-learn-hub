@@ -1,3 +1,4 @@
+import { ProjectPlanPanel } from './ProjectPlanPanel'
 import { useMemo } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { pyLabValues } from '../engine/pyLab'
@@ -37,9 +38,9 @@ export function PythonWorkshop({
       if (!attempt.ok) continue
       const source = taskOf(byId.get(attempt.conceptId), attempt.taskId)
       if (
-        source?.activity.kind === 'pyLab' &&
-        source.version === attempt.version &&
-        pyLabValues(source.activity, attempt.answer)
+        source?.version === attempt.version &&
+        ((source.activity.kind === 'pyLab' && pyLabValues(source.activity, attempt.answer)) ||
+          (source.activity.kind === 'plugin' && source.activity.tool === 'practice'))
       )
         programs.add(`${attempt.conceptId}/${attempt.taskId}`)
     }
@@ -56,7 +57,7 @@ export function PythonWorkshop({
       <section className="summary">
         <h1>Python workshop</h1>
         <p className="lead">
-          {lesson && task?.activity.kind === 'pyLab'
+          {lesson && task
             ? 'Solve this exercise first to open an editable copy of your program.'
             : 'We couldn’t find this program. Open the workshop to choose another one.'}
         </p>
@@ -146,6 +147,9 @@ export function PythonWorkshop({
             for submission instructions.
           </p>
         </details>
+      )}
+      {key === 'project' && (
+        <ProjectPlanPanel draft={draft} change={(update) => editPython(key, update)} />
       )}
       <PythonEditor
         draft={draft}

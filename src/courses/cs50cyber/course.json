@@ -1,0 +1,28 @@
+{
+  "id": "cs50cyber",
+  "name": "CS50 Cybersecurity",
+  "edition": "CS50 Cybersecurity",
+  "title": "Cyber Defense Lab",
+  "source": "https://cs50.harvard.edu/cybersecurity/",
+  "first": "cs50cyber-risk",
+  "status": "published",
+  "layout": "outline",
+  "artwork": "assets/city.svg",
+  "theme": "#294996",
+  "intro": "Keep the harbour moving. Investigate a missing laptop, protect ticket sales and help residents travel privately. No coding required.",
+  "tools": [
+    { "id": "sandbox", "label": "Security Sandbox" },
+    { "id": "source", "label": "Official course", "href": "https://cs50.harvard.edu/cybersecurity/" }
+  ],
+  "lessonTools": { "*": "sandbox" },
+  "labels": {
+    "duration": "5 investigations and a final briefing",
+    "explore": "Protect accounts, records, systems, software and privacy in a fictional city.",
+    "reviewTitle": "Review the evidence",
+    "reviewAction": "Review a decision",
+    "completionTitle": "Your city briefing",
+    "completionPrompt": "Check your evidence, rehearse your recommendations and export your report."
+  },
+  "completion": { "label": "Open my security desk", "href": "#/cs50cyber/tools/sandbox" },
+  "credits": "Original fictional cases. Progress records practice only. Official assignments, public incident research and project assessment are separate."
+}

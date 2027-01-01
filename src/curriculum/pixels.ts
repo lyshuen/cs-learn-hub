@@ -1,5 +1,5 @@
-import type { Lesson, Task, PixelActivity } from '../engine/types'
 import { lightPattern, scans } from '../engine/representations'
+import type { Lesson, PixelActivity, Task } from '../engine/types'
 
 function picture(
   id: string,
@@ -14,6 +14,13 @@ function picture(
     version = 1,
   }: { role?: Task['role']; scan?: PixelActivity['scan']; version?: number } = {},
 ): Task {
+  const clues: Record<string, string> = {
+    negative: 'Compare the symbol for a lit pixel on the replacement screen with the old convention.',
+    patch: 'Read all five columns on the damaged row, including any dark cells at its edges.',
+    arrow: 'Locate the third row and check the bit assigned to a lit square before reading across.',
+    kite: 'Use the width of the flag to decide when to move down to a fresh row.',
+    stairs: 'Check what a zero means on this panel before lighting the first step.',
+  }
   const paint = row === null
   const dark = light === '1' ? '0' : '1'
   const activity: PixelActivity = {
@@ -49,9 +56,10 @@ function picture(
     action: paint ? 'Check picture' : turn ? 'Send rows' : 'Send row',
     activity,
     hints: [
-      turn
-        ? 'Follow the arrows. Begin the second pass on the same side where the first one ends.'
-        : `Read ${direction}. Every square needs one bit, including the dark ones.`,
+      clues[id] ??
+        (turn
+          ? 'Follow the arrows. Begin the second pass on the same side where the first one ends.'
+          : `Read ${direction}. Every square needs one bit, including the dark ones.`),
       `The first two squares going ${direction} are ${shown(sample.slice(0, 2))}. That means ${sample.slice(0, 2)}.`,
       paint
         ? solution

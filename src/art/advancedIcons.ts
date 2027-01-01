@@ -1,7 +1,9 @@
+import { units } from '../curriculum/catalogue'
 import { pythonIcons } from './pythonIcons'
 
 export const advancedIcons: Record<string, string[]> = {
   ...pythonIcons,
+  ...Object.fromEntries(units.flatMap(({ concept, icon }) => (icon ? [[concept.id, icon]] : []))),
   studio: [
     '  dddddddddd  ',
     ' dmwwwwwwwwmd ',

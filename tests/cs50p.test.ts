@@ -16,11 +16,12 @@ import { limits, validPythonEntry } from '../src/engine/python/draft'
 const { cs50x, cs50p } = paths
 const variables = cs50p.lessons[0]
 const first = variables.steps[0]
+const functions = cs50p.byId.get('p-functions') ?? assert.fail('Missing functions lesson')
 
 test('two complete paths with no crossover at the end of CS50x, including old Python IDs', () => {
-  assert.equal(cs50x.lessons.length, 43)
-  assert.equal(cs50p.lessons.length, 21)
-  assert.equal(cs50p.lessons.at(-1)?.id, 'p-project')
+  assert.equal(cs50x.lessons.length, 110)
+  assert.equal(cs50p.lessons.length, 80)
+  assert.equal(cs50p.lessons.at(-1)?.id, 'p-capstone-handoff')
   assert.equal(variables.id, 'p-variables')
   for (const id of ['py-input', 'py-loop', 'py-data']) assert.ok(cs50x.byId.has(id))
   for (const [course, path] of Object.entries(paths)) {
@@ -32,8 +33,12 @@ test('two complete paths with no crossover at the end of CS50x, including old Py
       assert.equal(path.after(lesson.id)?.id, path.lessons[i + 1]?.id)
     }
   }
-  for (let week = 0; week < 10; week++)
-    assert.equal(cs50p.knownConcepts.filter((c) => c.area === `p${week}`).length, 2)
+  assert.deepEqual(
+    [...new Set(cs50p.knownConcepts.map((c) => c.area))].map(
+      (area) => cs50p.knownConcepts.filter((c) => c.area === area).length,
+    ),
+    [8, 6, 10, 6, 8, 7, 7, 6, 8, 8, 6],
+  )
   assert.equal(new Set(lessons.map((l) => l.id)).size, lessons.length)
   assert.deepEqual(
     [...cs50x.byId.keys(), ...cs50p.byId.keys()],
@@ -100,7 +105,7 @@ test('lesson copies need a correct submission for this task version', () => {
 })
 
 test('a retired lesson stays in an old backup without trapping the learner on a missing page', () => {
-  const current = actions.apply(emptyBook(), cs50p.lessons[1], { type: 'hint' }, 10)
+  const current = actions.apply(emptyBook(), functions, { type: 'hint' }, 10)
   const retired = { ...current.runs['p-functions'], conceptId: 'p-retired', updated: 11 }
   const old = actions.parseBook(
     JSON.stringify({
@@ -124,7 +129,7 @@ test('a retired lesson stays in an old backup without trapping the learner on a 
 
 test('recovery resumes the most recent readable draft and keeps lesson and review modes together', () => {
   let book = actions.apply(emptyBook(), cs50x.lessons[0], { type: 'start' }, 100)
-  book = actions.apply(book, cs50p.lessons[1], { type: 'hint' }, 200)
+  book = actions.apply(book, functions, { type: 'hint' }, 200)
   book = actions.apply(book, variables, { type: 'start' }, 300, 'review')
   const bad = {
     ...book,
@@ -135,7 +140,7 @@ test('recovery resumes the most recent readable draft and keeps lesson and revie
   assert.equal(recovered.book.last, undefined)
   assert.equal(firstVisit(recovered.book, byId).last, 'p-functions')
   assert.equal(restoredLink(recovered.book, byId), '#/learn/p-functions')
-  const tied = actions.apply(recovered.book, cs50p.lessons[1], { type: 'start' }, 200, 'review')
+  const tied = actions.apply(recovered.book, functions, { type: 'start' }, 200, 'review')
   assert.equal(latestDraft(tied, cs50p.byId), tied.reviews?.['p-functions'])
   assert.equal(resumeLink('cs50p', tied, byId), '#/practice/p-functions')
 })

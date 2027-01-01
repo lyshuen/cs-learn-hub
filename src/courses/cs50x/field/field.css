@@ -1,0 +1,244 @@
+.fx-scene,
+.fx-input,
+.fx-project,
+.fx-project section,
+.fx-grid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  overflow-wrap: anywhere;
+}
+.fx-scene {
+  padding: clamp(1.25rem, 3vw, 2.4rem);
+  background:
+    radial-gradient(ellipse at 90% 0%, #205768 0%, transparent 68%),
+    linear-gradient(145deg, #182e4a, #13223b);
+  align-content: center;
+  color: #f7fafb;
+  line-height: 1.55;
+}
+.fx-scene > small,
+.fx-scene > h2,
+.fx-scene > p,
+.fx-scene > ol {
+  margin: 0;
+  color: inherit;
+}
+.fx-scene > small,
+.fx-scene a {
+  color: #9feee0;
+  font-weight: 700;
+}
+.fx-scene > small {
+  font-family: var(--mono);
+  letter-spacing: 0.035em;
+}
+.fx-scene > h2 {
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  line-height: 1.22;
+}
+.fx-scene a,
+.fx-scene summary,
+.fx-project summary {
+  padding-block: 0.7rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+.fx-scene ol {
+  padding-left: 1.65rem;
+}
+.fx-scene li {
+  white-space: pre-wrap;
+  padding-block: 0.18rem;
+  font: 1rem / 1.45 var(--mono);
+}
+.fx-scene li::marker {
+  color: #ffce76;
+}
+.fx-display {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+}
+.fx-display > div,
+.fx-scene pre,
+.fx-output {
+  border: 1px solid #59818e;
+  background: #102039;
+  border-radius: 0.75rem;
+  padding: 0.9rem;
+  color: #fff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  margin: 0;
+}
+.fx-display small {
+  display: block;
+  color: #acd5dc;
+}
+.fx-display strong {
+  display: block;
+  color: #ffdf94;
+  font: 600 1.1rem / 1.6 var(--mono);
+}
+.fx-scene pre {
+  font: 0.92rem / 1.55 var(--mono);
+}
+.fx-scene pre[role="status"] {
+  max-height: 22rem;
+  overflow: auto;
+}
+.fx-scene pre:empty {
+  display: none;
+}
+.fx-strip,
+.fx-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.fx-strip code {
+  padding: 0.5rem;
+  background: #aef0e4;
+  color: #0f2b46;
+  font-size: 1.2rem;
+  min-width: 2rem;
+  text-align: center;
+  border-radius: 0.42rem;
+}
+.fx-strip small {
+  display: block;
+  font-size: 0.8rem;
+}
+.fx-input {
+  margin-block: 1rem;
+}
+.fx-input label {
+  display: grid;
+  gap: 0.42rem;
+  font-weight: 700;
+  min-width: 0;
+}
+.fx-input :is(input, select),
+.fx-input button,
+.fx-project button,
+.fx-scene > button {
+  color: #142944;
+  background: #fff;
+  border: 1px solid #72859a;
+  border-radius: 0.7rem;
+  min-height: 46px;
+  max-width: 100%;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+.fx-input :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  font-weight: 400;
+}
+.fx-bar span {
+  display: block;
+  background: #60dac3;
+  height: 100%;
+}
+.fx-project button {
+  color: #fff;
+  background: #16465a;
+}
+.fx-input button,
+.fx-scene > button,
+.fx-project button {
+  cursor: pointer;
+  justify-self: start;
+  font-weight: 650;
+}
+.fx-input button span {
+  white-space: pre-wrap;
+}
+.fx-experiment > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+}
+.fx-experiment :is(select, input:not([type="range"])) {
+  width: 100%;
+}
+.fx-experiment :is(button, select, input:not([type="range"])) {
+  font: inherit;
+  background: #fff;
+  color: #152945;
+  border: 1px solid #688a9f;
+  border-radius: 0.7rem;
+  padding: 0.6rem;
+  min-height: 44px;
+}
+.fx-experiment button {
+  cursor: pointer;
+  width: auto;
+}
+.fx-experiment button[aria-pressed="true"] {
+  background: #aef0e4;
+}
+.fx-experiment button:disabled {
+  opacity: 0.72;
+}
+.fx-experiment output {
+  white-space: pre-wrap;
+  font-family: var(--mono);
+  color: #ffdf94;
+}
+.fx-input button:disabled,
+.fx-project button:disabled,
+.fx-scene > button:disabled {
+  background: #e2e7eb;
+  color: #515e69;
+  cursor: default;
+}
+.fx-input button:enabled:hover,
+.fx-scene > button:enabled:hover {
+  background: #d4faf2;
+}
+.fx-scene :focus-visible {
+  outline: 3px solid #ffda84;
+  outline-offset: 3px;
+}
+.fx-scene input[type="range"] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  accent-color: #91efdb;
+}
+.fx-swatch,
+.fx-bar {
+  height: 2.6rem;
+  border-radius: 0.6rem;
+  border: 2px solid white;
+  overflow: hidden;
+  background: #ffce76;
+}
+.fx-project > details,
+.fx-project section {
+  background: white;
+  border: 1px solid #c6d8dd;
+  border-radius: 1.1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.fx-project > details summary,
+.fx-project h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.fx-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+}
+.fx-project textarea {
+  font-size: 1rem;
+}
+.fx-project p,
+.fx-project h2 {
+  margin: 0;
+}

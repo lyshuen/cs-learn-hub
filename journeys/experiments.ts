@@ -26,13 +26,49 @@ export async function examineCourse(
     await expect(page.locator('h1')).toHaveText(heading)
     await expect(page.getByText('Opening editor…')).toHaveCount(0)
     await expect(page.getByText(/editor couldn’t open/)).toHaveCount(0)
+    if (id === 'cs50w' && route.endsWith('/tools/portfolio'))
+      await expect(page.locator('.ws-picker')).toBeVisible()
     await examine(page, route)
+    if (id === 'cs50sql' && route.endsWith('/tools/casebook')) {
+      const press = (name: string) => page.getByRole('button', { name, exact: true }).click()
+      await press('Try radio example')
+      await expect(page.getByRole('dialog')).toBeVisible()
+      await examine(page, 'cs50sql/confirm')
+      await press('Use radio example')
+      for (const label of [
+        '2 · Diagram',
+        '3 · Schema',
+        '4 · Operations',
+        '5 · Compare',
+        '6 · Handover',
+      ]) {
+        await press(label)
+        if (label.startsWith('5')) {
+          await press('Check both files')
+          await expect(page.getByText(/Rebuild checks passed/)).toBeVisible({ timeout: 15000 })
+        }
+        await examine(page, `cs50sql/${label}`)
+      }
+    }
+    if (id === 'cs50w' && route.endsWith('/tools/portfolio')) {
+      await page.getByRole('button', { name: /Project gallery/ }).click()
+      await page.frameLocator('iframe[title="Phone preview"]').getByRole('button').click()
+      await page.getByRole('button', { name: '4 · Database' }).click()
+      await examine(page, 'cs50w/gallery-and-database')
+      await page.getByRole('button', { name: 'Compare', exact: true }).click()
+      await examine(page, 'cs50w/compare')
+    }
   }
 }
 
 export async function examineWorkshop(page: Page, examine: (page: Page, name: string) => Promise<void>) {
   await page.goto('/#/cs50p/workshop/project')
   await page.getByText('Plan your final project').click()
+  const checklist = page.getByText(/Project checklist ·/)
+  await checklist.click()
+  await page.getByLabel('I can explain who benefits.').check()
+  await examine(page, 'workshop/project-checklist')
+  await checklist.click()
   await page.getByRole('button', { name: 'Run tests', exact: true }).click()
   const line = page.getByRole('button', { name: 'Show line 10 in test_project.py' })
   await expect(line).toBeVisible({ timeout: 15000 })
@@ -56,6 +92,22 @@ export async function examineExperiment(
     await press('Load example')
     await press(task.action)
     await expect(page.getByText(task.insight, { exact: true })).toBeVisible()
+  }
+  if (task.activity.kind === 'plugin' && task.activity.course === 'cs50sql' && task.id === 'report') {
+    await press('Load example')
+    await press('Run SQL')
+    await expect(page.getByRole('table', { name: 'Result 1' })).toContainText('Flood rescue')
+    await press('moves')
+    await page.getByText('Table structure', { exact: true }).click()
+    await examine(page, 'cs50sql-verdict/evidence')
+  }
+  if (
+    task.activity.kind === 'plugin' &&
+    task.activity.tool === 'inquiry' &&
+    task.activity.exercise === 'cs50sql-stage-apply'
+  ) {
+    await page.getByText('Preview CSV as text', { exact: true }).click()
+    await examine(page, 'cs50sql/csv')
   }
   if (task.activity.kind === 'pyLab' && task.id === 'sailing') {
     await page.getByRole('textbox', { name: 'At the gate' }).fill('last call')

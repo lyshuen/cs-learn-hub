@@ -1,48 +1,54 @@
-import settings from './course.json' with { type: 'json' }
-import { foundationArea, opening, topic } from '../../curriculum/opening'
-import type { CourseContent } from '../../curriculum/courseTypes'
-import { conditions } from '../../curriculum/conditions'
-import { events, loops } from '../../curriculum/blocks'
-import { binary } from '../../curriculum/signals'
-import { codes } from '../../curriculum/codes'
-import { pixels } from '../../curriculum/pixels'
-import { studio } from '../../curriculum/synthesis/studio'
-import { design } from '../../curriculum/synthesis/design'
-import { systems } from '../../curriculum/synthesis/systems'
-import { templates } from '../../curriculum/flask/templates'
-import { state } from '../../curriculum/flask/state'
-import { routes } from '../../curriculum/flask/routes'
-import { javascript } from '../../curriculum/web/javascript'
-import { css } from '../../curriculum/web/css'
-import { html } from '../../curriculum/web/html'
 import { claims } from '../../curriculum/ai/claims'
 import { examples } from '../../curriculum/ai/examples'
 import { decisions } from '../../curriculum/ai/trees'
-import { counts } from '../../curriculum/sql/counts'
-import { links } from '../../curriculum/sql/links'
-import { filter } from '../../curriculum/sql/filter'
-import { pyInput } from '../../curriculum/python/input'
-import { pyData } from '../../curriculum/python/data'
-import { pyLoop } from '../../curriculum/python/loops'
-import { hash } from '../../curriculum/structures/hash'
-import { trees } from '../../curriculum/structures/trees'
-import { queues } from '../../curriculum/structures/queues'
-import { lists } from '../../curriculum/structures/lists'
-import { files } from '../../curriculum/memory/files'
-import { lifetime } from '../../curriculum/memory/lifetime'
-import { addresses } from '../../curriculum/memory/addresses'
 import { growth } from '../../curriculum/algorithms/growth'
 import { recursion } from '../../curriculum/algorithms/recursion'
-import { sorting } from '../../curriculum/algorithms/sort'
 import { search } from '../../curriculum/algorithms/search'
+import { sorting } from '../../curriculum/algorithms/sort'
 import { arrayCalls } from '../../curriculum/arrays/calls'
-import { strings } from '../../curriculum/arrays/strings'
 import { indexed } from '../../curriculum/arrays/indexed'
+import { strings } from '../../curriculum/arrays/strings'
+import { events, loops } from '../../curriculum/blocks'
+import { branch } from '../../curriculum/c/branch'
 import { functions } from '../../curriculum/c/functions'
 import { cLoop } from '../../curriculum/c/loops'
-import { branch } from '../../curriculum/c/branch'
 import { math } from '../../curriculum/c/math'
 import { cValues } from '../../curriculum/c/values'
+import { codes } from '../../curriculum/codes'
+import { conditions } from '../../curriculum/conditions'
+import type { CourseContent } from '../../curriculum/courseTypes'
+import { extendPath } from '../../curriculum/expand'
+import { fields } from '../../curriculum/field'
+import { builds } from '../../curriculum/field/builds'
+import { routes } from '../../curriculum/flask/routes'
+import { state } from '../../curriculum/flask/state'
+import { templates } from '../../curriculum/flask/templates'
+import { labUnit } from '../../curriculum/lab'
+import { addresses } from '../../curriculum/memory/addresses'
+import { files } from '../../curriculum/memory/files'
+import { lifetime } from '../../curriculum/memory/lifetime'
+import { foundationArea, opening, topic } from '../../curriculum/opening'
+import { pixels } from '../../curriculum/pixels'
+import { pyData } from '../../curriculum/python/data'
+import { pyInput } from '../../curriculum/python/input'
+import { pyLoop } from '../../curriculum/python/loops'
+import { binary } from '../../curriculum/signals'
+import { counts } from '../../curriculum/sql/counts'
+import { filter } from '../../curriculum/sql/filter'
+import { links } from '../../curriculum/sql/links'
+import { hash } from '../../curriculum/structures/hash'
+import { lists } from '../../curriculum/structures/lists'
+import { queues } from '../../curriculum/structures/queues'
+import { trees } from '../../curriculum/structures/trees'
+import { design } from '../../curriculum/synthesis/design'
+import { studio } from '../../curriculum/synthesis/studio'
+import { systems } from '../../curriculum/synthesis/systems'
+import { css } from '../../curriculum/web/css'
+import { html } from '../../curriculum/web/html'
+import { javascript } from '../../curriculum/web/javascript'
+import { badge } from './badges'
+import settings from './course.json' with { type: 'json' }
+import { practiceCases } from './practice'
 
 const { source } = settings
 const computerScience = [
@@ -112,7 +118,18 @@ const lessons = [
   studio,
 ]
 const concepts = [
-  ...opening,
+  ...opening.slice(0, -1),
+  topic(
+    '1',
+    'c-values',
+    'Reading C',
+    ['events'],
+    'Trace a C variable from declaration to printed output',
+    'An assignment is a permanent equation',
+    'Step through a counter',
+    'Predict a copied value after an edit',
+    'Trace a different assignment order',
+  ),
   topic(
     '1',
     'c-math',
@@ -593,10 +610,23 @@ const invitations: Record<string, [string, string?]> = {
   ],
 }
 
+function expanded(lab: (typeof fields)[number]) {
+  const unit = labUnit('cs50x', 'field', lab)
+  unit.icon = badge(lab.area)
+  return unit
+}
 export default {
   areas: [foundationArea(source), ...computerScience],
-  units: lessons.map((lesson, i) => {
-    const [question, keywords = ''] = invitations[lesson.id]
-    return { concept: concepts[i], lesson, question, keywords }
+  units: extendPath(
+    lessons.map((lesson, i) => {
+      const [question, keywords = ''] = invitations[lesson.id]
+      return { concept: concepts[i], lesson, question, keywords }
+    }),
+    fields.map((lab) => ({ after: lab.after, units: [expanded(lab)] })),
+  ).map((unit) => {
+    const practice = practiceCases[unit.lesson.id]
+    const independent = builds[unit.lesson.id]
+    if (!practice || !independent) throw Error(`Missing CS50x practice for ${unit.lesson.id}`)
+    return { ...unit, lesson: { ...unit.lesson, practice, independent } }
   }),
 } satisfies CourseContent

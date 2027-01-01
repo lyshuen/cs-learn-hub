@@ -122,6 +122,7 @@ export const events: Lesson = {
   reviews: [
     trip({
       id: 'silent',
+      clue: 'Compare the sound you hear with the trigger on the first block.',
       title: 'The wrong sound',
       prompt: 'The bell rings once. Nobody taps the robot. Which square does the robot finish on?',
       start: 'D2',
@@ -133,6 +134,7 @@ export const events: Lesson = {
     }),
     trip({
       id: 'return',
+      clue: 'Which route delays the row change until you have passed the crate?',
       title: 'Reverse the delivery',
       prompt:
         'The bell rings at D4. Reach B3 without touching C3. Include the event in your four blocks.',
@@ -144,6 +146,7 @@ export const events: Lesson = {
     }),
     trip({
       id: 'button',
+      clue: 'A tap can start several moves. Trace every block below the event.',
       title: 'One tap',
       prompt: 'Only one tap happens. Where is the robot after this script?',
       start: 'D1',
@@ -155,6 +158,7 @@ export const events: Lesson = {
     }),
     trip({
       id: 'north',
+      clue: 'Draw the blocked square first. Where could you change rows and change back?',
       title: 'Two ways around',
       prompt: 'The bell rings at B3. Find a way around C3 to D3. Either side is open.',
       start: 'B3',
@@ -207,6 +211,7 @@ export const loops: Lesson = {
     }),
     trip({
       id: 'after',
+      clue: 'Mark the end of the repeated group before tracing the final move.',
       role: 'guide',
       title: 'Where does it stop?',
       repeat: true,
@@ -220,6 +225,7 @@ export const loops: Lesson = {
     }),
     trip({
       id: 'steps',
+      clue: 'Look for a pair of moves that changes both row and column by one.',
       role: 'challenge',
       title: 'Climb the steps',
       repeat: true,
@@ -236,6 +242,7 @@ export const loops: Lesson = {
   reviews: [
     trip({
       id: 'steps-back',
+      clue: 'Mark the square after both moves before repeating the pair.',
       title: 'Walk downstairs',
       repeat: true,
       mode: 'predict',
@@ -247,6 +254,7 @@ export const loops: Lesson = {
     }),
     trip({
       id: 'launch',
+      clue: 'Which movement happens only once before the horizontal journey?',
       title: 'A single launch',
       repeat: true,
       prompt:
@@ -275,6 +283,7 @@ export const loops: Lesson = {
     }),
     trip({
       id: 'west',
+      clue: 'Count the gaps between columns E and A. Which way does the column letter change?',
       title: 'Back to the west',
       repeat: true,
       prompt:

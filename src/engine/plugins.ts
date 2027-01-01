@@ -70,6 +70,8 @@ export function pluginIssues(
         errors.push(`${key} needs a positive version`)
       if (plugin.editor !== undefined && typeof plugin.editor !== 'function')
         errors.push(`${key} needs an editor loader`)
+      if (plugin.scene !== undefined && typeof plugin.scene !== 'function')
+        errors.push(`${key} needs a scene loader`)
       if (plugin.workshop && !workshops.some((t) => t.id === plugin.id))
         errors.push(`${key} needs a matching tool without an href in course.json`)
       if (plugin.workshop && !accepts(plugin.workshop, plugin.workshop.starter))

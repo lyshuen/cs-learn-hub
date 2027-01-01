@@ -56,6 +56,38 @@ Use the [TypeScript definitions](../src/curriculum/courseTypes.ts) with `satisfi
 3. Follow the [lesson guide](AUTHORING.md). Include an experiment, guidance, one final challenge, at least four different reviews and three levels of help per activity. Use `afterFeedback` to name a relevant follow-up review and give a reason longer than ten characters. The [task helper](../src/curriculum/task.ts) combines the worked answer and its reasoning in the final hint. Start lesson and task versions at 1.
 4. Start each evidence entry with `{ source: 'content', status: 'playable', unit: [], browser: [] }`. Source paths start at your course folder and omit `.ts`. Unit and browser names start at `tests/` and `e2e/` and omit `.test.ts` and `.spec.ts`. Use `verified` after review and focused tests. Reserve `learner-tested` for real observations documented in `observations`. The original CS50x and CS50P adapters retain source paths relative to `src/curriculum/`.
 
+## Expand an existing course
+
+Keep the existing lesson, step and review IDs, versions, answer formats and workshop keys. Take a synthetic backup with a lesson draft, a review, prior completions and workshop data. Check it against the expanded path before publishing. See the [CS50x tests](../tests/field.test.ts) and [browser checks](../e2e/field.spec.ts).
+
+1. Use [extendPath](../src/curriculum/expand.ts) to insert groups before or after an existing lesson by ID. The course overview uses the added concept marker to recognise previous finishers. Each group stays in the anchor’s area and appears in declaration order. The function rejects missing anchors, mismatched IDs and prerequisites that have not appeared yet. The catalogue still allows direct visits to any lesson.
+2. For an exercise sequence, [labUnit and labIndex](../src/curriculum/lab.ts) share the task IDs used by the lesson and its plugin. Provide an experiment, guided task, independent challenge and at least four reviews. Append new reviews without reordering saved ones. An optional `lesson.independent` title and prompt add a self-reviewed build on the summary. See [the CS50x modules](../src/curriculum/field/index.ts). A [mixed Python lab](../src/curriculum/cs50p/practice/model.ts) can also pass complete native tasks at the same stable IDs. Only plugin activities enter the exercise index.
+3. Use the local [Python](../src/engine/python/grade.ts), [SQLite](../src/engine/sql/client.ts) or [browser](../src/engine/web/grade.ts) worker when appropriate. Give each course its own workshop key and draft validation. Return a recoverable engine failure separately from a grading result.
+4. Keep milestone relationships explicit. A [SQL case](../src/courses/cs50sql/model.ts) without a clue is practice. [Web Studio](../src/courses/cs50w/catalog.ts) binds each delivered filename to a lesson and challenge. An extra practice lesson has no file or delivery credit. For CS50P, check the saved program opens from its own summary. For CS50x, keep the six initial lessons small and synchronise the next destination with [the opening](../src/curriculum/opening.ts).
+5. [evidenceFor](../src/curriculum/expand.ts) accepts the source map, an explicitly reviewed set of IDs and their checks. New IDs start as playable. Promote an ID only after its checks pass. Learner-tested status requires a separate observation record.
+
+SQL Detective uses the [shared lab builder](../src/courses/cs50sql/practice/index.ts) for 46 investigations. Each [study](../src/courses/cs50sql/practice/model.ts) declares its own prerequisites, evidence and seven tasks. Use `p` for a decision and `q` for SQLite with an optional explanation. A task that runs SQL needs an authored file and changed records. Keep trusted setup separate from learner SQL. The clue board reads only the story catalogue. The `desk` and `casebook` drafts use distinct versioned keys. See [the SQL lesson map](curriculum/cs50sql-implementation.md) and [the upgrade tests](../tests/sqlPractice.test.ts).
+
+## Shared structure of the nine CS50 courses
+
+Use the grouped outline for course home, a first lesson, an internal workshop and an official source in Explore. Set a default lesson tool with `*`, then override individual destinations where needed. Give the course a completion action for independent work. Keep existing lesson IDs, activity IDs, versions and bookmarks when aligning older courses.
+
+The sequence is Try it → Practise → On your own → summary → Review. Each lesson has one or more guided tasks and at least four review variations. The summary offers further reading, optional independent practice and a next step. Prefer a custom `lesson.independent` for a project. Where a unit omits it, the catalogue uses the concept’s transfer task and outcome to suggest a fresh example. This panel does not award completion or add a graded task.
+
+| Course | Areas | Lessons | Guided tasks per lesson | Review variations per lesson |
+| --- | ---: | ---: | ---: | ---: |
+| CS50x | 13 | 110 | 1–2 | 4–7 |
+| CS50P | 11 | 80 | 1–3 | 4 |
+| CS50 SQL | 8 | 62 | 1 | 4 |
+| CS50W | 10 | 88 | 1 | 4 |
+| CS50 AI | 7 | 96 | 1 | 4 |
+| CS50 Cybersecurity | 6 | 84 | 1 | 4 |
+| CS50R | 8 | 88 | 1 | 4 |
+| CS50 Scratch | 10 | 80 | 1 | 4 |
+| CS50 2D | 9 | 96 | 1 | 4 |
+
+[Catalogue checks](../tests/courseStructure.test.ts) cover every lesson and the smaller opening download. [Browser checks](../e2e/courseStructure.spec.ts) cover course home, lesson order, workshop links, Explore, sources and Review on both viewport sizes. Include new CS50 courses in both checks. The first visit to the site still opens the lighthouse experiment. The CS50x overview is at `#/home`.
+
 ## Configure the shared pages
 
 Use whichever fields you need in `course.json`. See the [Boundary Lab settings](../examples/courses/boundaries/course.json) for a small example.
@@ -87,11 +119,21 @@ Each graded exercise chooses exactly one checking method.
 | Method | Contract |
 | --- | --- |
 | `check(answer)` | An immediate, deterministic check returns `{ ok, message }` with a boolean and meaningful text. |
-| `live` | Provide a new worker per submission, a `request(answer)` builder and a `feedback(result)` adapter. The worker posts `{state: 'running'}` when ready, then `{state: 'done', result}` or `{state: 'failed'}`. Optional `preview` messages carry no grade. Startup allows 60 seconds and execution allows 4 seconds. |
+| `live` | Provide a new worker per submission, a `request(answer)` builder and a `feedback(result, answer)` adapter. The optional second argument is the submitted snapshot. CS50P uses it to compare a diagnosis with the original code while checking a repair in the worker. The worker posts `{state: 'running'}` when ready, then `{state: 'done', result}` or `{state: 'failed'}`. Optional `preview` messages carry no grade. Startup allows 60 seconds and execution allows 4 seconds. |
 
 [Boundary Lab's plugin](../examples/courses/boundaries/plugins.ts) demonstrates both. [pythonCheck](../src/engine/python/grade.ts) runs fixed tests against the learner's program in a browser worker. Import the learner's function from `project` and use zero-argument `test_` functions. Programs allow 12,000 characters and tests 6,000. Keep failure of the checking infrastructure separate from an incorrect submission. A cancellation, invalid worker result or stale answer must leave attempts unchanged.
 
 These checks support practice on the learner's device. The tests and examples ship with the app and can be inspected. A new language runtime may need additional dependencies, licensing review, resource limits and changes to the [release file checks](../scripts/discovery/release.ts). Keep learner input out of the build and avoid executing it in the page itself.
+
+### Show a case file beside an editor
+
+[SQL Detective](../src/courses/cs50sql/plugins.ts) uses the optional `scene` loader to display the exercise’s evidence tables. Like an editor, it loads a default React component on demand. It receives the exercise ID and the current answer as `SceneProps`. Keep its essential content accessible on a small screen. Without the loader, the shared panel still displays the instructions. Independent editors can read the optional `completed` list of lesson IDs in their own course. Derive progress displays from these IDs so replays, backups and clearing guest data stay consistent.
+
+[Web Studio](../src/courses/cs50w/plugins.ts) uses the current answer to refresh its page preview and local simulations. A workshop also receives `solutions`, a read-only map from exercise ID to the latest successful challenge answer for completed lessons in this course and tool. It uses only matching lesson and task versions accepted by the current editor. An older backup may contain a completion without the corresponding attempt. [Project files](../src/courses/cs50w/files.ts) fall back to the starter in that case. Project edits live in the workshop draft and never rewrite the original attempt.
+
+The shared [SQLite worker](../src/engine/sql/client.ts) and [Python checks](../src/engine/python/grade.ts) work independently of any course being listed. The [result table](../src/ui/ResultTable.tsx) renders ordered data with a caption and keyboard scrolling. When accessing a live preview, keep the code runner separate from the host page and make execution an explicit action.
+
+An optional `icon` on each unit holds up to 16 rows of up to 14 pixels. Use the [shared palette](../src/art/Icon.tsx) and spaces for transparent pixels. See the [case stamps](../src/courses/cs50sql/icons.ts). Keep the title meaningful without its icon.
 
 ### Add a notes workshop
 

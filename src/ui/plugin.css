@@ -61,3 +61,12 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.scene.plugin-evidence {
+  min-width: 0;
+  aspect-ratio: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--ink);
+  color: white;
+}

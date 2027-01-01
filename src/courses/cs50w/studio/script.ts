@@ -1,0 +1,133 @@
+import { lesson } from './model'
+export const script = [
+  lesson(
+    'scope',
+    'Read a closure',
+    'A function can use variables from its surrounding scope. An arrow expression returns its expression unless braces introduce a block.',
+    [
+      ['Which declaration is block scoped?', 'let', 'var'],
+      ['What reads the count property?', 'row.count', 'count.row'],
+      ['Transform objects', 'code'],
+      ['Does const freeze an object’s fields?', 'No', 'Yes'],
+      ['What does x => x + 1 return for 4?', '5', '4'],
+      ['An arrow with braces returns undefined. What is missing?', 'return', 'console.log'],
+      [
+        'Which value can a closure retain?',
+        'An outer binding',
+        'An unrelated local in a different function',
+      ],
+    ],
+  ),
+  lesson(
+    'listen',
+    'Handle form submission',
+    'Listen for submit on the form so both Enter and the submit button reach one handler. Prevent navigation when handling it locally.',
+    [
+      ['Which event covers Enter and button activation?', 'submit', 'mouseover'],
+      ['Which method keeps a local handler on the page?', 'preventDefault', 'stopPropagation alone'],
+      ['Type the CSS selector for the element with id order.', '#order'],
+      ['Can a lookup before an element exists return null?', 'Yes', 'No'],
+      ['Which method attaches a listener?', 'addEventListener', 'querySelector'],
+      [
+        'A handler ran during setup. Which was passed instead of the function?',
+        'The result of calling it',
+        'A function reference',
+      ],
+      ['Where should shared form validation live?', 'Submit handler and server', 'Pointer hover only'],
+    ],
+  ),
+  lesson(
+    'render',
+    'Render structured data',
+    'Build elements and assign visitor text through textContent. Keep a stable key for each distinct report.',
+    [
+      ['Which API creates a list item?', 'createElement', 'querySelector'],
+      ['How should a literal angle bracket be displayed?', 'As text', 'As new markup'],
+      ['Format a list', 'code'],
+      ['What should replace yesterday’s rows on an empty result?', 'Empty state', 'Stale rows'],
+      ['Which operation attaches a child?', 'append', 'remove'],
+      [
+        'Repeated refresh doubles the list. What was missing?',
+        'Reconciliation or replacement',
+        'An extra request',
+      ],
+      ['Which identity survives reordering?', 'Report id', 'Array position'],
+    ],
+  ),
+  lesson(
+    'clock',
+    'Stop an interval',
+    'Keep the interval handle. Starting twice must leave only one timer. Clear it when the view closes.',
+    [
+      ['Which call repeats?', 'setInterval', 'setTimeout once'],
+      ['What identifies the timer to stop?', 'Returned handle', 'Delay alone'],
+      ['Type the JavaScript function that cancels a repeating interval.', 'clearInterval'],
+      ['Does zero delay guarantee immediate synchronous work?', 'No', 'Yes'],
+      ['Two timers tick three times each. How many callbacks?', '6', '3'],
+      ['The display accelerates on revisit. What accumulated?', 'Timers', 'Style rules'],
+      [
+        'Where should a component release a timer?',
+        'Effect cleanup',
+        'Every render before reading state',
+      ],
+    ],
+  ),
+  lesson(
+    'preference',
+    'Recover a preference',
+    'Browser storage returns text or null. Parse inside a guarded path and validate the shape before using the result.',
+    [
+      ['Which value means a key was absent?', 'null', 'An empty object'],
+      ['Which operation encodes a simple object?', 'JSON.stringify', 'JSON.parse'],
+      ['Recover a preference', 'code'],
+      ['Can valid JSON still have the wrong shape?', 'Yes', 'No'],
+      [
+        'Which store normally survives a reload and browser restart?',
+        'localStorage',
+        'A local variable',
+      ],
+      [
+        'A malformed entry blocks the page. What should the reader provide?',
+        'A safe default',
+        'A second uncaught parse',
+      ],
+      ['What belongs in a colour preference?', 'A validated theme name', 'Private account data'],
+    ],
+  ),
+  lesson(
+    'fetch',
+    'Distinguish empty and failed',
+    'A fetch can resolve with a non-success status. Check the response before reading data. Separate loading, empty, ready and failed states.',
+    [
+      ['The request is unresolved. Which state?', 'Loading', 'Empty'],
+      ['A 404 resolves. What should be checked?', 'response.ok', 'Whether the promise resolved'],
+      ['Classify replies', 'code'],
+      ['A successful empty array should display what?', 'No matching rows', 'Network failed'],
+      ['Which method parses a JSON body?', 'response.json()', 'response.url'],
+      ['A request rejects and the spinner stays. What transition is missing?', 'Failure', 'Success'],
+      ['A response body is malformed. Keep what visible?', 'Retry action', 'A fabricated count'],
+    ],
+  ),
+  lesson(
+    'latest',
+    'Apply only the latest reply',
+    'Tag each write with a revision. A late acknowledgement must never replace a newer value. Retain the draft after rejection.',
+    [
+      ['Reply 2 then reply 1 arrive. Which revision remains?', '2', '1'],
+      ['A write fails. What should stay editable?', 'The draft', 'Only the last saved value'],
+      ['Reconcile replies', 'code'],
+      [
+        'What makes a retried operation safe to recognise?',
+        'Stable operation id',
+        'A random new id per click',
+      ],
+      ['Which value indicates a confirmed update?', 'Accepted server reply', 'Pending input'],
+      ['Double taps add two records. Which layer must also deduplicate?', 'Service', 'CSS'],
+      [
+        'An older error arrives after success. Which state should survive?',
+        'Newest confirmed state',
+        'The stale error',
+      ],
+    ],
+  ),
+]

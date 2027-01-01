@@ -5,14 +5,17 @@ import { directory, guidePath, origin, playPath } from '../scripts/discovery/sit
 import { byId } from '../src/curriculum'
 import { courses } from '../src/curriculum/courses'
 
-test('the production file list includes the local Python interpreter served as WebAssembly', async ({
-  request,
-}) => {
+test('the production file list serves each registered runtime as WebAssembly', async ({ request }) => {
   const binaries = releaseFiles().filter(({ file }) => file.endsWith('.wasm'))
-  expect(binaries).toHaveLength(1)
-  const response = await request.head(`/${binaries[0].file}`)
-  expect(response.ok()).toBe(true)
-  expect(response.headers()['content-type']).toContain('application/wasm')
+  const needsSqlite = !!(courses.cs50sql || courses.cs50w)
+  expect(binaries).toHaveLength(needsSqlite ? 2 : 1)
+  expect(binaries.some(({ file }) => file.startsWith('assets/python-'))).toBe(true)
+  expect(binaries.some(({ file }) => file.startsWith('assets/sql-wasm-browser-'))).toBe(needsSqlite)
+  for (const { file } of binaries) {
+    const response = await request.head(`/${file}`)
+    expect(response.ok()).toBe(true)
+    expect(response.headers()['content-type']).toContain('application/wasm')
+  }
 })
 
 test('questions open their own lessons without sending work to another site', async ({
@@ -30,6 +33,12 @@ test('questions open their own lessons without sending work to another site', as
   await expect(page.locator('.list a')).toHaveCount(puzzles.length)
   await expect(page.locator('a[href="/#/cs50p"]')).toHaveCount(
     courses.cs50p.status === 'published' ? 1 : 0,
+  )
+  await expect(page.locator('a[href="/#/cs50sql"]')).toHaveCount(
+    courses.cs50sql?.status === 'published' ? 1 : 0,
+  )
+  await expect(page.locator('a[href="/#/cs50w"]')).toHaveCount(
+    courses.cs50w?.status === 'published' ? 1 : 0,
   )
   for (const p of puzzles) {
     await page.locator(`.list a[href="${guidePath(p.slug)}"]`).click()

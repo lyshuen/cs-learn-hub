@@ -1,0 +1,154 @@
+.g-studio,
+.g-work,
+.g-columns,
+.g-choice {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.g-studio {
+  container-type: inline-size;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.g-studio * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.g-studio :is(p, h2, h3, h4) {
+  margin: 0;
+}
+.g-work,
+.g-choice,
+.g-note {
+  padding: 14px;
+  background: #eff6ff;
+  border: 1px solid #b4cde7;
+  border-radius: 14px;
+  color: #153457;
+  margin: 0;
+}
+.g-studio :is(button, select, textarea, input:not([type="radio"], [type="checkbox"], [type="range"])) {
+  max-width: 100%;
+  border-radius: 9px;
+  padding: 8px 11px;
+  background: white;
+  border: 1px solid #7794ae;
+  color: #16375a;
+  font: inherit;
+}
+.g-studio button,
+.g-studio summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.g-studio button {
+  min-height: 40px;
+}
+.g-studio button:hover {
+  border-color: #005bb0;
+  background: #d4e9ff;
+}
+.g-studio button:disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+.g-studio button:is(.g-primary, [aria-pressed="true"]) {
+  background: #125295;
+  color: white;
+}
+.g-studio :focus-visible {
+  outline: 3px solid #ad4900;
+  outline-offset: 2px;
+}
+.g-row,
+.g-tabs {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.g-goal,
+.g-choice label {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  padding: 9px;
+  background: white;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.g-studio input {
+  max-width: 100%;
+  accent-color: #125295;
+}
+.g-studio input:is([type="radio"], [type="checkbox"]) {
+  flex: none;
+}
+.g-studio textarea {
+  width: 100%;
+  display: block;
+  resize: vertical;
+}
+.g-studio .g-code,
+.g-studio pre,
+.g-output {
+  background: #10233d;
+  color: #c8fff0;
+  padding: 12px;
+  border-radius: 10px;
+  font:
+    14px / 1.6 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow: auto;
+  tab-size: 2;
+  max-width: 100%;
+  max-height: 32rem;
+  margin: 0;
+}
+.g-output {
+  display: block;
+  margin: 8px 0;
+}
+.g-small {
+  font-size: 0.9rem;
+}
+.g-art svg,
+.g-player iframe {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  margin: auto;
+  border: none;
+  border-radius: 10px;
+}
+.g-player iframe {
+  aspect-ratio: 5 / 3;
+  background: #101f37;
+}
+.g-map {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+}
+.g-map button {
+  padding: 0;
+  min-height: 30px;
+}
+.g-table {
+  overflow: auto;
+}
+.g-table :is(td, th) {
+  padding: 6px;
+  text-align: left;
+}
+@container (min-width: 680px) {
+  .g-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}

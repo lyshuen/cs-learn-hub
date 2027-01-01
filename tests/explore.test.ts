@@ -24,8 +24,14 @@ test('search accepts ordinary terms, limits a phrase to a subject and leaves wor
     knownConcepts.filter((c) => c.area === '1' || /\bC\b/.test(c.outcome)).map((c) => c.id),
   )
   assert.deepEqual(ids('  LOOP   python '), ['py-loop'])
-  assert.deepEqual(ids('Week 7'), ['sql-filter', 'sql-join', 'sql-group'])
-  assert.deepEqual(ids('AI'), ['decisions', 'examples', 'claims'])
+  assert.deepEqual(
+    ids('Week 7'),
+    knownConcepts.filter((c) => c.area === '7').map((c) => c.id),
+  )
+  assert.deepEqual(
+    ids('AI'),
+    knownConcepts.filter((c) => c.area === 'ai').map((c) => c.id),
+  )
   assert.deepEqual(ids('  ', '', 'started'), ['bits'])
   assert.deepEqual(ids('  ', '', 'complete'), [])
   assert.deepEqual(ids('  ', '', 'short'), [
@@ -50,8 +56,15 @@ test('the Python catalogue supports subjects, week numbers and Python vocabulary
   const { knownConcepts, byId } = paths.cs50p
   const results = (query: string, area = '') =>
     findLessons(knownConcepts, byId, emptyBook(), { query, area }).map((c) => c.id)
-  assert.deepEqual(results('week 7'), ['p-regex', 'p-groups'])
-  assert.deepEqual(results('csv', 'p6'), ['p-csv'])
+  assert.deepEqual(results('week 7'), [
+    'p-regex',
+    'p-full-field',
+    'p-groups',
+    'p-captures',
+    'p-validators',
+    'p-shelf',
+  ])
+  assert.deepEqual(results('csv', 'p6'), ['p-csv', 'p-roundtrip'])
   assert.ok(results('yield').includes('p-generators'))
   assert.deepEqual(
     results('CS50P Python'),

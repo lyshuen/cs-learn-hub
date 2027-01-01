@@ -6,7 +6,8 @@
   "first": "bits",
   "status": "published",
   "scene": "harbour",
-  "layout": "compact",
+  "layout": "outline",
+  "title": "Light the lighthouse",
   "intro": "Start with four switches and see how a computer can represent a number.",
   "tools": [
     {
@@ -28,13 +29,20 @@
       "id": "studio",
       "label": "Pocket studio",
       "href": "#/studio"
-    }
+    },
+    {
+      "id": "field",
+      "label": "Project workbench"
+    },
+    { "id": "source", "label": "Official course", "href": "https://cs50.harvard.edu/x/2026/" }
   ],
   "completion": {
     "label": "Open my projects",
     "href": "#/studio"
   },
   "labels": {
+    "duration": "13 areas and a final project",
+    "explore": "Try any CS50x lesson or follow the learning path in order.",
     "reviewTitle": "Start with a signal",
     "reviewAction": "Light the lighthouse",
     "completionTitle": "Pocket studio",
@@ -52,6 +60,19 @@
     "recursion": "patterns",
     "studio": "studio",
     "systems": "studio",
-    "design": "studio"
+    "design": "studio",
+    "cs50x-scope": "field",
+    "cs50x-blueprint": "field",
+    "cs50x-checkpoint": "field",
+    "cs50x-revision": "field",
+    "cs50x-handoff": "field",
+    "cs50x-path": "field",
+    "cs50x-division": "field",
+    "cs50x-returns": "field",
+    "cs50x-modules": "field",
+    "cs50x-records": "field",
+    "cs50x-streaks": "field",
+    "cs50x-validation": "field",
+    "cs50x-fixtures": "field"
   }
 }

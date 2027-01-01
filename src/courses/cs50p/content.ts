@@ -12,7 +12,7 @@ const python = [
   ['File I/O'],
   ['Regular expressions', 'Regular Expressions'],
   ['Object-oriented programming', 'Object-Oriented Programming'],
-  ['Comprehensions & generators', 'Et Cetera'],
+  ['Scope, tools & iteration', 'Et Cetera'],
   ['Final project', 'Final Project'],
 ].map(([title, official = title], week) => ({
   id: week === 10 ? 'p-project' : `p${week}`,

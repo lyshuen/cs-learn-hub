@@ -1,0 +1,38 @@
+{
+  "id": "cs50sql",
+  "name": "CS50 SQL",
+  "edition": "CS50 SQL",
+  "source": "https://cs50.harvard.edu/sql/",
+  "first": "cs50sql-library",
+  "status": "published",
+  "title": "SQL Detective",
+  "intro": "The Tide Atlas has vanished from the harbour library. Search the catalogue, follow the night ferry and find the book. Your first query is ready to run.",
+  "theme": "#086059",
+  "layout": "outline",
+  "artwork": "assets/night-watch.svg",
+  "tools": [
+    { "id": "desk", "label": "Detective notebook" },
+    { "id": "casebook", "label": "Case database" },
+    { "id": "source", "label": "Official course", "href": "https://cs50.harvard.edu/sql/" }
+  ],
+  "lessonTools": {
+    "*": "desk",
+    "cs50sql-loan-change": "casebook",
+    "cs50sql-verdict": "casebook",
+    "cs50sql-scope": "casebook",
+    "cs50sql-sketch": "casebook",
+    "cs50sql-schema": "casebook",
+    "cs50sql-operations": "casebook",
+    "cs50sql-revision": "casebook"
+  },
+  "completion": { "label": "Build your own case", "href": "#/cs50sql/tools/casebook" },
+  "labels": {
+    "duration": "7 cases and a final investigation",
+    "explore": "Follow the Tide Atlas or jump to any SQL investigation.",
+    "reviewTitle": "A book is missing",
+    "reviewAction": "Search the library",
+    "completionTitle": "Case closed",
+    "completionPrompt": "The Tide Atlas is safe. Can you design a database that lets someone else solve a mystery?"
+  },
+  "credits": "Original cases, SQL exercises and artwork by CS Learn Hub. The people, places and records in these investigations are fictional."
+}

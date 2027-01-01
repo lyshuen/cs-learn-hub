@@ -1,0 +1,66 @@
+.lesson-view .practice-cue,
+.practice-case form {
+  border-inline-start: 3px solid var(--iris);
+  padding: 0.4rem 0 0.4rem 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.practice-case {
+  margin-bottom: 0.75rem;
+}
+.practice-case form {
+  margin-block: 0.5rem 1rem;
+}
+.practice-case label,
+.practice-case input {
+  display: block;
+}
+.practice-case input {
+  width: 100%;
+  margin-block: 0.6rem;
+  padding: 0.65rem;
+  font: inherit;
+  border: 1px solid var(--slate);
+  border-radius: 0.6rem;
+}
+.practice-case small {
+  display: block;
+  margin-top: 0.65rem;
+  color: var(--slate);
+}
+.practice-case .actions {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.practice-case .practice-code {
+  border-radius: 0.65rem;
+  background: #18243c;
+  color: #f5f8ff;
+  padding: 0.85rem;
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+  margin: 0 0 0.75rem;
+}
+
+.practice-case .practice-data {
+  border-collapse: collapse;
+  margin-block-end: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  table-layout: fixed;
+}
+.practice-data caption {
+  text-align: start;
+  font-weight: 700;
+}
+.practice-data :is(th, td) {
+  text-align: start;
+  padding: 0.25rem 0.45rem;
+  border-bottom: 1px solid var(--slate);
+  overflow-wrap: anywhere;
+}

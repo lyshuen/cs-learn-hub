@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="384" viewBox="0 0 400 192">
+<title>Harbour survey at sunrise with a line chart over the water</title>
+<defs>
+<linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#459995"/><stop offset="1" stop-color="#ffe197"/></linearGradient>
+<pattern id="grid" width="32" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H32" stroke="#d5ffef" opacity=".32" fill="none"/></pattern>
+</defs>
+<path fill="url(#dawn)" d="M0 0h400v124H0z"/>
+<circle cx="293" cy="70" r="44" fill="#ffebac"/>
+<path fill="#407b77" d="M0 76l43-22 55 33 60-20 62 35 32-14 31 10 75-49 42 21v50H0"/>
+<path fill="#124b55" d="M0 90h12V61h18v29h10V33h7v57h12V57h16v33h24v-9h24v18h40v10h140V87h24V71h7v16h22V38h13v48h13V63h18v57H0"/>
+<path fill="#083744" d="M0 110h400v82H0z"/>
+<path fill="#fdf6da" d="M136 101h113l-19 16h-80zM155 97V78h70v19zM174 75V63h29v12z"/>
+<path d="M163 87h54" stroke="#105461" stroke-width="7" stroke-dasharray="9 4"/>
+<path d="M0 0h400v192H0z" fill="url(#grid)"/>
+<path d="M-2 162l57-23 59 13 58-23 51 8 58-51 46 14 75-69" stroke="#7cf5cd" stroke-width="5" fill="none"/>
+<g fill="#fff4c9" stroke="#105461" stroke-width="3">
+<circle cx="55" cy="139" r="6"/><circle cx="114" cy="152" r="6"/><circle cx="172" cy="129" r="6"/><circle cx="223" cy="137" r="6"/><circle cx="281" cy="86" r="6"/><circle cx="327" cy="100" r="6"/>
+</g></svg>
